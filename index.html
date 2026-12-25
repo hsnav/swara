@@ -960,15 +960,15 @@ const YT={player:null,ready:false,
     $("#yt-dock").classList.add("show");openNp();
     audio.pause();P.mode="youtube";P.ytId=item.id.videoId;
     if(!YT.player){
-      YT.player=new window.YT.Player("yt-player",{videoId:P.ytId,
+      YT.player=new window.YT.Player("yt-player",{host:"https://www.youtube-nocookie.com",videoId:P.ytId,
         playerVars:{autoplay:1,rel:0,playsinline:1},
         events:{onReady:e=>{e.target.setVolume(Math.round(Store.data.volume*100));e.target.playVideo()},
           onStateChange:e=>{P.playing=e.data===1;document.body.classList.toggle("paused",!P.playing);syncPlayButtons();
             if(e.data===0)next(true)},
-          onError:()=>{toast("Ye video embed blocked hai — agla try kar raha hoon");next(true)}}});
+          onError:()=>{toast("This video cannot be embedded — trying the next one");next(true)}}});
     }else{YT.player.loadVideoById(P.ytId)}
     P.playing=true;syncPlayerUI();
-    toast("Full song chal raha hai: "+track.title);
+    toast("Full song playing: "+track.title);
   }
 };
 function stopYouTube(hide=true){
