@@ -795,7 +795,7 @@ function syncPlayerUI(){
 function updateFullBtn(){
   const playingFull=P.mode==="youtube";
   $("#btn-full").innerHTML=icon(playingFull?"pause":"play")+"<span>"+(playingFull?"Full song playing":"Full song")+"</span>";
-  $("#np-full").innerHTML=icon(playingFull?"pause":"play")+(playingFull?" Full song playing":Store.data.ytKey?" Play full song":" Full song — 2 min setup");
+  $("#np-full").innerHTML=icon(playingFull?"pause":"play")+(playingFull?" Full song playing":Store.data.ytKey?" Play full song":" Full song");
   $("#np-full").className="btn "+(playingFull?"btn-ghost":"btn-play");
   $("#chip-full").textContent=Store.data.ytKey?"Full songs: on":"Full songs setup";
 }
@@ -981,10 +981,12 @@ async function fullSong(track){
   if(!track)return;
   if(!P.current||P.current.id!==track.id){P.queue=[track,...P.queue.filter(t=>t.id!==track.id)];P.index=0;P.current=track;extractAccent(track.art);Store.addRecent(track)}
   if(Store.data.ytKey){
-    toast("Full song dhoondh raha hoon\u2026");
+    toast("Finding the full song\u2026");
     try{await YT.playFull(track)}catch(e){toast(e.message)}
   }else{
-    pendingFullTrack=track;openSetupModal();
+    const q=encodeURIComponent(track.title+" "+track.artist+" official audio");
+    window.open("https://www.youtube.com/results?search_query="+q,"_blank","noopener");
+    toast("Opening full song on YouTube: "+track.title);
   }
   syncPlayerUI();
 }
@@ -1010,8 +1012,8 @@ async function testAndSaveKey(){
         :"Check fail hua ("+res.status+"). Internet dekh ke phir try karo.");
     }
     Store.data.ytKey=key;Store.save();
-    st.className="setup-status ok";st.textContent="Key kaam kar rahi hai. Full songs ab Swara ke andar chalenge.";
-    updateFullBtn();toast("Full songs on ho gaye");
+    st.className="setup-status ok";st.textContent="Key works. Full songs will now play inside Swara.";
+    updateFullBtn();toast("Full songs are on");
     const track=pendingFullTrack;pendingFullTrack=null;
     setTimeout(()=>{closeSetupModal();if(track)fullSong(track)},900);
   }catch(e){
