@@ -190,6 +190,42 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:13px;heigh
 #menu button:hover{background:rgba(255,255,255,.09)}
 #menu .menu-head{padding:9px 13px 5px;color:var(--faint);font-size:11px;font-weight:850;letter-spacing:.12em;text-transform:uppercase}
 #mobile-nav{display:none}
+.filter-row{display:flex;gap:9px;margin:4px 0 22px;flex-wrap:wrap}
+.filter-chip{padding:9px 18px;border-radius:999px;background:var(--panel2);border:1px solid var(--line);font-size:13.5px;font-weight:750;color:var(--muted)}
+.filter-chip.active{background:#fff;color:#000;border-color:#fff}
+.artist-link{cursor:pointer}
+.artist-link:hover{text-decoration:underline;color:var(--text)}
+.card .art-wrap.round{border-radius:50%}
+.avatar-fallback{width:100%;height:100%;display:grid;place-items:center;font-size:52px;font-weight:900;color:var(--muted);background:var(--panel2)}
+#lyrics-panel{display:none;margin-top:20px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1);border-radius:16px;padding:20px 22px;max-height:300px;overflow-y:auto;backdrop-filter:blur(10px)}
+#lyrics-panel.show{display:block}
+#lyrics-panel .lyr-head{font-size:11.5px;font-weight:850;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.55);margin-bottom:12px}
+#lyrics-body{font-size:16.5px;line-height:1.75;font-weight:620;color:rgba(255,255,255,.88);white-space:pre-wrap}
+#lyrics-body .lyr-line{opacity:.45;transition:opacity .3s,color .3s;padding:1px 0}
+#lyrics-body .lyr-line.on{opacity:1;color:#fff}
+.toggle-row{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.switch{width:52px;height:30px;border-radius:999px;background:var(--panel2);border:1px solid var(--line);position:relative;flex:none;transition:background .2s}
+.switch::after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:var(--muted);transition:.2s}
+.switch.on{background:#fff}
+.switch.on::after{left:25px;background:#000}
+kbd{background:var(--panel2);border:1px solid var(--line);border-bottom-width:2px;padding:2px 8px;border-radius:6px;font-size:12px;font-family:inherit}
+#sleep-btn.on{color:var(--accent);border-color:rgba(255,255,255,.4)}
+#setup-modal{position:fixed;inset:0;z-index:100;display:none;align-items:center;justify-content:center;background:rgba(0,0,0,.72);backdrop-filter:blur(8px);padding:18px}
+#setup-modal.open{display:flex}
+.setup-card{background:#17171a;border:1px solid var(--line);border-radius:22px;max-width:560px;width:100%;max-height:92dvh;overflow-y:auto;padding:30px}
+.setup-card h2{font-size:26px;font-weight:900;letter-spacing:-.02em;margin-bottom:8px}
+.setup-card .lede{color:var(--muted);font-size:14.5px;line-height:1.65;margin-bottom:20px}
+.setup-step{display:flex;gap:14px;margin-bottom:16px}
+.setup-step .num{width:28px;height:28px;border-radius:50%;background:#fff;color:#000;font-weight:900;font-size:14px;display:grid;place-items:center;flex:none;margin-top:1px}
+.setup-step p{font-size:14.5px;line-height:1.6;color:var(--muted)}
+.setup-step b{color:var(--text)}
+.setup-step a{color:var(--text);font-weight:750;text-decoration:underline;text-underline-offset:3px}
+.setup-status{display:none;border-radius:12px;padding:13px 16px;font-size:14px;font-weight:650;line-height:1.55;margin-top:14px}
+.setup-status.ok{display:block;background:rgba(34,197,94,.14);color:#86efac}
+.setup-status.err{display:block;background:rgba(244,63,94,.13);color:#fda4af}
+.setup-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+.setup-close{float:right;width:38px;height:38px;border-radius:50%;background:var(--panel2);display:grid;place-items:center}
+.setup-close svg{width:17px;height:17px}
 @media (max-width:860px){
   #app{grid-template-columns:1fr;grid-template-rows:1fr auto var(--player-h)}
   #sidebar{display:none}
@@ -215,6 +251,8 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:13px;heigh
   #np-in{grid-template-columns:1fr;gap:24px;padding:64px 22px 30px;overflow-y:auto;align-content:start}
   #np-art{max-width:400px;margin:0 auto}
   .chip{padding:8px 13px}
+  #p-like{display:none}
+  .p-right{gap:2px}
 }
 </style>
 </head>
@@ -233,6 +271,7 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:13px;heigh
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
         <input id="search-input" type="search" placeholder="Search Hindi, Bhojpuri, Punjabi, English songs…" autocomplete="off">
       </label>
+      <button class="chip" id="chip-install" style="display:none">Install app</button>
       <button class="chip" id="chip-full" title="Full-song playback setup">Full songs</button>
     </div>
     <div class="view" id="view"></div>
@@ -256,6 +295,7 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:13px;heigh
       <div class="seek-row"><span id="t-cur">0:00</span><input type="range" id="seek" min="0" max="1000" value="0"><span id="t-dur">0:30</span></div>
     </div>
     <div class="p-right">
+      <button class="full-btn" id="sleep-btn" aria-label="Sleep timer"></button>
       <button class="full-btn" id="btn-full"></button>
       <div class="vol"><span id="vol-ic"></span><input type="range" id="vol" min="0" max="100" value="85"></div>
       <button class="icon-btn" id="btn-expand" aria-label="Now playing"></button>
@@ -276,11 +316,32 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:13px;heigh
         <button class="btn btn-play" id="np-play"></button>
         <button class="btn btn-ghost" id="np-full"></button>
         <button class="btn btn-ghost" id="np-like"></button>
+        <button class="btn btn-ghost" id="np-lyrics"></button>
+        <button class="btn btn-ghost" id="np-share" aria-label="Share song"></button>
       </div>
+      <div id="lyrics-panel"><div class="lyr-head" id="lyrics-head">Lyrics</div><div id="lyrics-body"></div></div>
       <div id="yt-dock"><div id="yt-player"></div></div>
       <div class="queue-head">Up next</div>
       <div id="np-queue"></div>
     </div>
+  </div>
+</div>
+<div id="setup-modal" role="dialog" aria-label="Full song setup">
+  <div class="setup-card">
+    <button class="setup-close" id="setup-close" aria-label="Close"></button>
+    <h2>Full songs, inside Swara</h2>
+    <p class="lede">One free key, about 2 minutes, one time only. After this, tapping <b style="color:var(--text)">Full song</b> plays the complete video right here — no leaving the app.</p>
+    <div class="setup-step"><span class="num">1</span><p>Open <a href="https://console.cloud.google.com" target="_blank" rel="noopener">console.cloud.google.com</a> and sign in with your Google account. If it asks, create a project — any name, like <b>Swara</b>.</p></div>
+    <div class="setup-step"><span class="num">2</span><p>Open <a href="https://console.cloud.google.com/apis/library/youtube.googleapis.com" target="_blank" rel="noopener">YouTube Data API v3</a> and tap <b>Enable</b>.</p></div>
+    <div class="setup-step"><span class="num">3</span><p>Open <a href="https://console.cloud.google.com/apis/credentials" target="_blank" rel="noopener">Credentials</a> → <b>Create credentials</b> → <b>API key</b>. Copy the key it shows.</p></div>
+    <div class="setup-step"><span class="num">4</span><p>Paste it here and tap <b>Test key</b>. Swara checks it live and starts your song.</p></div>
+    <div class="field"><input id="setup-key" type="password" placeholder="Paste your YouTube API key" autocomplete="off">
+    <button class="btn-solid" id="setup-test">Test key</button></div>
+    <div class="setup-status" id="setup-status"></div>
+    <div class="setup-actions">
+      <button class="btn-line" id="setup-youtube">Not now — open on YouTube instead</button>
+    </div>
+    <p style="color:var(--faint);font-size:12.5px;line-height:1.6;margin-top:16px">The key is free, stays only in this browser, and is never sent anywhere except Google. Free quota is about 90 song searches a day.</p>
   </div>
 </div>
 <div id="menu"></div>
@@ -308,7 +369,11 @@ const ICONS={
  expand:'<path d="M8 3H3v5"/><path d="M16 3h5v5"/><path d="M8 21H3v-5"/><path d="M16 21h5v-5"/>',
  close:'<path d="M5 5l14 14M19 5L5 19"/>',
  external:'<path d="M14 4h6v6"/><path d="M20 4 11 13"/><path d="M19 13.5V20a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h6.5"/>',
- plus:'<path d="M12 5v14M5 12h14"/>'
+ plus:'<path d="M12 5v14M5 12h14"/>',
+ moon:'<path d="M20 13.5A8.5 8.5 0 1 1 10.5 4a7 7 0 0 0 9.5 9.5Z"/>',
+ share:'<circle cx="6" cy="12" r="2.6"/><circle cx="17.5" cy="5.5" r="2.6"/><circle cx="17.5" cy="18.5" r="2.6"/><path d="m8.4 10.8 6.7-4M8.4 13.2l6.7 4"/>',
+ mic:'<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0"/><path d="M12 17.5V21"/>',
+ radio:'<circle cx="12" cy="12" r="2"/><path d="M7.5 7.5a6.4 6.4 0 0 0 0 9M16.5 7.5a6.4 6.4 0 0 1 0 9M4.8 4.8a10.2 10.2 0 0 0 0 14.4M19.2 4.8a10.2 10.2 0 0 1 0 14.4"/>'
 };
 const icon=(n,fill)=>`<svg viewBox="0 0 24 24" fill="${fill?"currentColor":"none"}" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[n]||""}</svg>`;
 let toastTimer;
@@ -316,7 +381,7 @@ function toast(msg){const t=$("#toast");t.textContent=msg;t.classList.add("show"
 
 /* ---------- Local store ---------- */
 const Store={
- key:"swara_v2",data:{liked:[],playlists:[],recents:[],ytKey:"",spClientId:"",volume:.85},
+ key:"swara_v2",data:{liked:[],playlists:[],recents:[],ytKey:"",spClientId:"",volume:.85,radio:true,playCounts:{}},
  load(){try{const d=JSON.parse(localStorage.getItem(this.key));if(d)this.data=Object.assign(this.data,d)}catch(e){}},
  save(){try{localStorage.setItem(this.key,JSON.stringify(this.data))}catch(e){}},
  isLiked(id){return this.data.liked.some(t=>t.id===id)},
@@ -324,6 +389,9 @@ const Store={
    if(i>=0){this.data.liked.splice(i,1);this.save();return false}
    this.data.liked.unshift(track);this.save();return true},
  addRecent(track){this.data.recents=[track,...this.data.recents.filter(t=>t.id!==track.id)].slice(0,30);this.save()},
+ countPlay(track){const c=this.data.playCounts[track.id]||{count:0,track};c.count++;c.track=track;
+   this.data.playCounts[track.id]=c;this.save()},
+ mostPlayed(n=14){return Object.values(this.data.playCounts).sort((a,b)=>b.count-a.count).slice(0,n).map(x=>x.track)},
  createPlaylist(name){const pl={id:"pl-"+Date.now().toString(36),name,tracks:[]};this.data.playlists.unshift(pl);this.save();return pl},
  addToPlaylist(plId,track){const pl=this.data.playlists.find(p=>p.id===plId);if(!pl)return false;
    if(pl.tracks.some(t=>t.id===track.id))return "dup";pl.tracks.push(track);this.save();return true},
@@ -337,7 +405,7 @@ Store.load();
 const art=(u,size)=>u?u.replace(/\/\d+x\d+bb\.(jpg|png)/,`/${size}x${size}bb.$1`):"";
 function norm(r){return{id:"it-"+r.trackId,title:r.trackName,artist:r.artistName,album:r.collectionName||"",
   art:art(r.artworkUrl100,600),artSmall:art(r.artworkUrl100,200),preview:r.previewUrl||"",
-  durationMs:r.trackTimeMillis||30000,genre:r.primaryGenreName||"",source:"itunes",
+  durationMs:r.trackTimeMillis||30000,genre:r.primaryGenreName||"",source:"itunes",artistId:r.artistId||null,collectionId:r.collectionId||null,
   link:r.trackViewUrl||""}}
 async function itunesSearch(term,limit=24){
   const u=`https://itunes.apple.com/search?term=${encodeURIComponent(term)}&media=music&entity=song&limit=${limit}&country=IN`;
@@ -352,6 +420,21 @@ async function indiaChart(){
   const ld=await look.json();const byId={};(ld.results||[]).forEach(r=>byId[String(r.trackId)]=r);
   return ids.map(id=>byId[id]).filter(r=>r&&r.previewUrl).map(norm);
 }
+async function itunesLookup(id,entity,limit=30){
+  const res=await fetch(`https://itunes.apple.com/lookup?id=${id}&entity=${entity}&limit=${limit}&country=IN`);
+  if(!res.ok)throw new Error("Lookup failed");const d=await res.json();return d.results||[];
+}
+async function searchArtists(term){
+  const res=await fetch(`https://itunes.apple.com/search?term=${encodeURIComponent(term)}&entity=musicArtist&limit=20&country=IN`);
+  if(!res.ok)throw new Error("Search failed");const d=await res.json();
+  return (d.results||[]).map(r=>({artistId:r.artistId,name:r.artistName,genre:r.primaryGenreName||""}));
+}
+async function searchAlbums(term){
+  const res=await fetch(`https://itunes.apple.com/search?term=${encodeURIComponent(term)}&entity=album&limit=24&country=IN`);
+  if(!res.ok)throw new Error("Search failed");const d=await res.json();
+  return (d.results||[]).map(r=>({collectionId:r.collectionId,album:r.collectionName,artist:r.artistName,
+    artistId:r.artistId,art:art(r.artworkUrl100,600),genre:r.primaryGenreName||"",year:(r.releaseDate||"").slice(0,4),count:r.trackCount||0}));
+}
 const SHELVES=[
  {title:"Hindi hits",term:"arijit singh hindi hits"},
  {title:"Bhojpuri dhamaka",term:"bhojpuri hit songs pawan singh"},
@@ -364,7 +447,7 @@ const SHELVES=[
 /* ---------- Player state ---------- */
 const audio=$("#audio");
 const P={queue:[],index:-1,current:null,playing:false,shuffle:false,repeat:"off",mode:"preview",ytId:null};
-const state={view:"home",lists:{},listSeq:0,searchTerm:"",playlistId:null,homeCache:null};
+const state={view:"home",lists:{},listSeq:0,searchTerm:"",searchFilter:"all",playlistId:null,homeCache:null};
 function registerList(tracks){const id="L"+(++state.listSeq);state.lists[id]=tracks;return id}
 
 /* ---------- Rendering helpers ---------- */
@@ -373,7 +456,7 @@ function rowHtml(t,i,listId,opts={}){
   return `<div class="row${playing?" playing":""}" data-row="${t.id}">
     <div class="idx"><span class="idx-num">${i+1}</span><span class="eq"><i></i><i></i><i></i></span></div>
     <img src="${esc(t.artSmall||t.art)}" alt="" loading="lazy">
-    <div class="meta"><b>${esc(t.title)}</b><small>${esc(t.artist)}</small></div>
+    <div class="meta"><b>${esc(t.title)}</b><small class="artist-link" data-artist="${listId}:${i}" title="Artist page">${esc(t.artist)}</small></div>
     <div class="album">${esc(t.album||"")}</div>
     <span class="dur">${fmt(t.durationMs)}</span>
     <span style="display:flex;gap:2px;align-items:center">
@@ -390,7 +473,7 @@ function cardsHtml(tracks,{rank=false}={}){const listId=registerList(tracks);
      <span class="art-wrap" style="display:block"><img src="${esc(t.art)}" alt="" loading="lazy">
      ${rank?`<span class="rank">${i+1}</span>`:""}
      <span class="hover-play">${icon(P.current&&P.current.id===t.id&&P.playing?"pause":"play")}</span></span>
-     <b>${esc(t.title)}</b><small>${esc(t.artist)}</small>
+     <b>${esc(t.title)}</b><small class="artist-link" data-artist="${listId}:${i}" title="Artist page">${esc(t.artist)}</small>
    </button>`).join("")+"</div>"}
 function shelfHtml(title,tracks,opts={}){
   if(!tracks.length)return "";
@@ -416,7 +499,7 @@ async function viewHome(){
 }
 function renderHome(data){
   const top=data.chart[0];
-  const hour=new Date().getHours();
+  const hour=+new Intl.DateTimeFormat("en-IN",{hour:"numeric",hour12:false,timeZone:"Asia/Kolkata"}).format(new Date());
   const greet=hour<12?"Good morning":hour<17?"Good afternoon":"Good evening";
   let html=`<h1 class="page">${greet}, Vansh</h1><p class="sub">Real songs, playing instantly. Tap anything.</p>`;
   if(top){
@@ -427,23 +510,100 @@ function renderHome(data){
       <div class="artist">${esc(top.artist)}</div>
       <div class="hero-actions">
         <button class="btn btn-play" data-card="${listId}:0">${icon("play")} Play preview</button>
-        <button class="btn btn-ghost" data-full="${listId}:0">${icon("external")} Full song</button>
+        <button class="btn btn-ghost" data-full="${listId}:0">${icon("play")} Full song</button>
       </div></div></div></section>`;
   }
+  const mp=Store.mostPlayed();if(mp.length>=3)html+=shelfHtml("Your most played",mp);
   if(Store.data.recents.length)html+=shelfHtml("Recently played",Store.data.recents.slice(0,14));
   if(data.chart.length)html+=shelfHtml("India Top 25",data.chart,{rank:true});
   data.shelves.forEach(s=>html+=shelfHtml(s.title,s.tracks));
   $("#view").innerHTML=html;
 }
 async function viewSearch(term){
-  const v=$("#view");
-  v.innerHTML=`<h1 class="page">Results for “${esc(term)}”</h1><p class="sub">Searching real catalogue…</p>`+skeleton();
+  const v=$("#view");const f=state.searchFilter;const seq=(state.searchSeq=(state.searchSeq||0)+1);
+  const chips=[["all","All"],["songs","Songs"],["artists","Artists"],["albums","Albums"]]
+    .map(([k,label])=>`<button class="filter-chip${f===k?" active":""}" data-filter="${k}">${label}</button>`).join("");
+  const head=`<h1 class="page">Results for \u201c${esc(term)}\u201d</h1><div class="filter-row">${chips}</div>`;
+  v.innerHTML=head+skeleton();
   try{
+    if(f==="artists"){
+      const artists=await searchArtists(term);
+      if(state.view!=="search"||state.searchTerm!==term||state.searchSeq!==seq)return;
+      v.innerHTML=head+(artists.length?`<div class="card-row" style="grid-auto-flow:row;grid-template-columns:repeat(auto-fill,minmax(150px,1fr))">`+
+        artists.map(a=>`<button class="card" data-artist-page="${a.artistId}" data-artist-name="${esc(a.name)}">
+          <span class="art-wrap round" style="display:block"><span class="avatar-fallback">${esc((a.name||"S")[0])}</span></span>
+          <b>${esc(a.name)}</b><small>${esc(a.genre||"Artist")}</small></button>`).join("")+"</div>"
+        :emptyHtml("No artists found","Try the singer's full name."));
+      return;
+    }
+    if(f==="albums"){
+      const albums=await searchAlbums(term);
+      if(state.view!=="search"||state.searchTerm!==term||state.searchSeq!==seq)return;
+      v.innerHTML=head+(albums.length?`<div class="card-row" style="grid-auto-flow:row;grid-template-columns:repeat(auto-fill,minmax(160px,1fr))">`+
+        albums.map(a=>`<button class="card" data-album-page="${a.collectionId}" data-album-name="${esc(a.album)}" data-album-artist="${esc(a.artist)}">
+          <span class="art-wrap" style="display:block"><img src="${esc(a.art)}" alt="" loading="lazy"></span>
+          <b>${esc(a.album)}</b><small>${esc(a.artist)}${a.year?" \u00b7 "+a.year:""}</small></button>`).join("")+"</div>"
+        :emptyHtml("No albums found","Try the film or album name."));
+      return;
+    }
     const tracks=await itunesSearch(term,30);
-    if(state.view!=="search"||state.searchTerm!==term)return;
-    v.innerHTML=`<h1 class="page">Results for “${esc(term)}”</h1><p class="sub">${tracks.length} songs · tap to play instantly</p>`+
+    if(state.view!=="search"||state.searchTerm!==term||state.searchSeq!==seq)return;
+    v.innerHTML=head+`<p class="sub">${tracks.length} songs \u00b7 tap to play instantly</p>`+
       (tracks.length?rowsHtml(tracks):emptyHtml("No songs found","Try the singer's name, or check the spelling. Hindi, Bhojpuri, Punjabi and English all work."));
-  }catch(e){v.innerHTML=emptyHtml("Search failed","Check your internet connection and try again.")}
+  }catch(e){v.innerHTML=head+emptyHtml("Search failed","Check your internet connection and try again.")}
+}
+async function viewArtist(artistId,name){
+  const v=$("#view");v.innerHTML=skeleton();
+  try{
+    let songs=[],albums=[],genre="";
+    if(artistId){
+      const [songRes,albumRes]=await Promise.allSettled([itunesLookup(artistId,"song",25),itunesLookup(artistId,"album",20)]);
+      if(songRes.status==="fulfilled"){const r=songRes.value;genre=r[0]?.primaryGenreName||"";
+        songs=r.filter(x=>x.wrapperType==="track"&&x.previewUrl).map(norm)}
+      if(albumRes.status==="fulfilled")albums=albumRes.value.filter(x=>x.wrapperType==="collection")
+        .map(r=>({collectionId:r.collectionId,album:r.collectionName,artist:r.artistName,art:art(r.artworkUrl100,600),year:(r.releaseDate||"").slice(0,4)}));
+    }
+    if(!songs.length)songs=await itunesSearch(name,25);
+    if(!albums.length)albums=await searchAlbums(name).catch(()=>[]);
+    const heroArt=songs[0]?.art||albums[0]?.art||"";
+    const listId=registerList(songs);
+    v.innerHTML=`
+     <div class="pl-hero">${heroArt?`<img src="${esc(heroArt)}" alt="" style="border-radius:50%">`:`<div class="pl-fallback" style="border-radius:50%">${esc((name||"S")[0])}</div>`}
+      <div><div class="kicker">Artist${genre?" \u00b7 "+esc(genre):""}</div><h2>${esc(name)}</h2>
+      <div class="count">${songs.length} top songs</div>
+      <div class="hero-actions">${songs.length?`<button class="btn btn-play" data-card="${listId}:0">${icon("play")} Play top songs</button>
+      <button class="btn btn-ghost" id="artist-shuffle" style="background:var(--panel2);color:var(--text)">${icon("shuffle")} Shuffle</button>`:""}</div>
+      </div></div>`+
+     (songs.length?`<section class="shelf"><div class="shelf-head"><h3>Top songs</h3></div>${rowsHtml(songs)}</section>`:"")+
+     (albums.length?`<section class="shelf"><div class="shelf-head"><h3>Albums</h3></div><div class="card-row">`+
+       albums.map(a=>`<button class="card" data-album-page="${a.collectionId}" data-album-name="${esc(a.album)}" data-album-artist="${esc(a.artist)}">
+         <span class="art-wrap" style="display:block"><img src="${esc(a.art)}" alt="" loading="lazy"></span>
+         <b>${esc(a.album)}</b><small>${esc(a.year||"")}</small></button>`).join("")+"</div></section>":"");
+    const sh=$("#artist-shuffle");if(sh)sh.onclick=()=>{P.shuffle=true;playFrom(songs,Math.floor(Math.random()*songs.length));syncPlayerUI()};
+  }catch(e){v.innerHTML=emptyHtml("Artist page load nahi hua","Internet check karke phir try karo.")}
+}
+async function viewAlbum(collectionId,albumName,artistName){
+  const v=$("#view");v.innerHTML=skeleton();
+  try{
+    let tracks=[],meta=null;
+    if(collectionId){
+      const r=await itunesLookup(collectionId,"song",50);
+      meta=r.find(x=>x.wrapperType==="collection");
+      tracks=r.filter(x=>x.wrapperType==="track"&&x.previewUrl).map(norm);
+    }
+    if(!tracks.length){const found=await itunesSearch(albumName+" "+artistName,30);
+      tracks=found.filter(t=>t.album.toLowerCase().includes(albumName.toLowerCase().slice(0,14)));}
+    const artUrl=meta?art(meta.artworkUrl100,600):(tracks[0]?.art||"");
+    const title=meta?.collectionName||albumName,artist=meta?.artistName||artistName;
+    const listId=registerList(tracks);
+    v.innerHTML=`
+     <div class="pl-hero">${artUrl?`<img src="${esc(artUrl)}" alt="">`:`<div class="pl-fallback">${esc((title||"S")[0])}</div>`}
+      <div><div class="kicker">Album</div><h2>${esc(title)}</h2>
+      <div class="count">${esc(artist)} \u00b7 ${tracks.length} songs</div>
+      <div class="hero-actions">${tracks.length?`<button class="btn btn-play" data-card="${listId}:0">${icon("play")} Play album</button>`:""}</div>
+      </div></div>`+
+     (tracks.length?rowsHtml(tracks):emptyHtml("Is album ke gaane nahi mile","Search se gaana dhoondh ke chalao."));
+  }catch(e){v.innerHTML=emptyHtml("Album load nahi hua","Internet check karke phir try karo.")}
 }
 function viewLibrary(){
   const liked=Store.data.liked,pls=Store.data.playlists,rec=Store.data.recents;
@@ -454,10 +614,12 @@ function viewLibrary(){
   if(pls.length){
     html+=`<div class="card-row">`+pls.map(pl=>{
       const cover=pl.tracks[0]?.art;
-      return `<button class="card" data-open-pl="${pl.id}"><span class="art-wrap" style="display:grid;place-items:center">${cover?`<img src="${esc(cover)}" alt="">`:`<span style="font-size:44px;font-weight:900;color:var(--faint)">${esc(pl.name[0]||"S")}</span>`}</span><b>${esc(pl.name)}</b><small>${pl.tracks.length} songs</small></button>`;
+      return `<button class="card" data-open-pl="${pl.id}"><span class="art-wrap" style="display:grid;place-items:center">${cover?`<img src="${esc(cover)}" alt="">`:`<span style="font-size:44px;font-weight:900;color:var(--faint)">${esc(pl.name[0]||"S")}</span>`}</span><b>${esc(pl.name)}</b><small>${pl.tracks.length} song${pl.tracks.length===1?"":"s"}</small></button>`;
     }).join("")+"</div>";
   }else html+=emptyHtml("No playlists yet","Create one, then use the ⋮ menu on any song to add it.");
   html+="</section>";
+  const mp=Store.mostPlayed();
+  if(mp.length)html+=`<section class="shelf"><div class="shelf-head"><h3>Most played</h3><span>your top ${mp.length}</span></div>${rowsHtml(mp)}</section>`;
   if(rec.length)html+=`<section class="shelf"><div class="shelf-head"><h3>Recently played</h3></div>${rowsHtml(rec)}</section>`;
   $("#view").innerHTML=html;
   const b=$("#lib-new-pl");if(b)b.onclick=createPlaylistFlow;
@@ -492,6 +654,7 @@ function viewSettings(){
        <li>Credentials → Create credentials → <b>API key</b> → copy it.</li>
        <li>Paste it below. It stays only in this browser.</li>
      </ol>
+     <p><button class="btn-line" id="yt-guide">Open 2-minute setup guide</button></p>
      <div class="field"><input id="yt-key" type="password" placeholder="Paste YouTube API key" value="${esc(yt)}">
      <button class="btn-solid" id="yt-save">Save key</button>${yt?`<button class="btn-line" id="yt-clear">Remove</button>`:""}</div>
    </div>
@@ -505,15 +668,28 @@ function viewSettings(){
      <p style="margin-top:12px">No client secret is ever needed or asked for.</p>
    </div>
    <div class="set-card">
+     <div class="toggle-row"><div><h3>Radio autoplay</h3>
+     <p style="margin:0">Queue khatam ho toh usi artist/genre ke similar gaane apne aap chalte rahenge.</p></div>
+     <button class="switch${Store.data.radio?" on":""}" id="radio-switch" aria-label="Radio autoplay"></button></div>
+   </div>
+   <div class="set-card">
+     <h3>Sleep timer &amp; shortcuts</h3>
+     <p>Player me moon button se sleep timer lagao (15/30/45/60 min). Keyboard: <kbd>Space</kbd> play/pause, <kbd>\u2192</kbd>/<kbd>\u2190</kbd> 10 sec aage-peeche, <kbd>N</kbd> next, <kbd>P</kbd> previous, <kbd>L</kbd> like, <kbd>\u2191</kbd>/<kbd>\u2193</kbd> volume.</p>
+     <p id="install-note">Phone par app ki tarah install karne ke liye browser menu se <b>Add to Home Screen</b> chuno.</p>
+   </div>
+   <div class="set-card">
      <h3>About Swara</h3>
      <p>Charts and search come live from Apple's public music catalogue (India store) — real songs, real artwork, official 30-second previews. Liked songs and playlists are stored only in this browser. Nothing is published anywhere.</p>
    </div>`;
+  $("#yt-guide").onclick=openSetupModal;
   $("#yt-save").onclick=()=>{Store.data.ytKey=$("#yt-key").value.trim();Store.save();toast(Store.data.ytKey?"YouTube key saved — Full song now plays inside Swara":"Key cleared");viewSettings();updateFullBtn()};
   const yc=$("#yt-clear");if(yc)yc.onclick=()=>{Store.data.ytKey="";Store.save();viewSettings();updateFullBtn()};
   $("#sp-copy").onclick=()=>{navigator.clipboard?.writeText(location.origin+location.pathname);toast("Redirect URI copied")};
   $("#sp-login").onclick=()=>{Store.data.spClientId=$("#sp-client").value.trim();Store.save();
     if(!Store.data.spClientId){toast("Paste your Spotify Client ID first");return}SP.login()};
   const so=$("#sp-logout");if(so)so.onclick=()=>{SP.logout();viewSettings()};
+  $("#radio-switch").onclick=e=>{Store.data.radio=!Store.data.radio;Store.save();
+    e.currentTarget.classList.toggle("on",Store.data.radio);toast("Radio autoplay "+(Store.data.radio?"on":"off"))};
 }
 function createPlaylistFlow(){
   const name=prompt("Playlist name:","My Mix");
@@ -532,7 +708,7 @@ function playCurrent(){
   P.current=t;stopYouTube(false);
   audio.src=t.preview;audio.volume=Store.data.volume;
   audio.play().then(()=>{P.playing=true;syncPlayerUI()}).catch(()=>{P.playing=false;syncPlayerUI();toast("Tap play to start")});
-  Store.addRecent(t);extractAccent(t.art);syncPlayerUI();markPlayingRows();
+  Store.addRecent(t);Store.countPlay(t);extractAccent(t.art);syncPlayerUI();markPlayingRows();loadLyricsIfOpen(t);
 }
 function togglePlay(){
   if(P.mode==="youtube"&&YT.player){P.playing?YT.player.pauseVideo():YT.player.playVideo();return}
@@ -544,8 +720,28 @@ function next(auto=false){
   if(!P.queue.length)return;
   if(auto&&P.repeat==="one"){audio.currentTime=0;audio.play();return}
   let i=P.shuffle?Math.floor(Math.random()*P.queue.length):P.index+1;
-  if(i>=P.queue.length){if(auto&&P.repeat!=="all"){P.playing=false;syncPlayerUI();return}i=0}
+  if(i>=P.queue.length){
+    if(auto&&P.repeat!=="all"){
+      if(Store.data.radio&&P.current){radioContinue();return}
+      P.playing=false;syncPlayerUI();return}
+    i=0}
   P.index=i;P.mode="preview";playCurrent();
+}
+let radioBusy=false;
+async function radioContinue(){
+  if(radioBusy)return;radioBusy=true;
+  const seed=P.current;toast("Radio: similar gaane la raha hoon\u2026");
+  try{
+    const firstArtist=(seed.artist||"").split(/&|,/)[0].trim();
+    const [byArtist,byGenre]=await Promise.allSettled([
+      itunesSearch(firstArtist,20),seed.genre?itunesSearch(seed.genre+" hits",14):Promise.resolve([])]);
+    const seen=new Set(P.queue.map(t=>t.id));const fresh=[];
+    [...(byArtist.value||[]),...(byGenre.value||[])].forEach(t=>{if(!seen.has(t.id)){seen.add(t.id);fresh.push(t)}});
+    if(!fresh.length)throw new Error("none");
+    P.queue=P.queue.concat(fresh.slice(0,12));P.index++;P.mode="preview";playCurrent();
+    toast("Radio chal raha hai \u00b7 "+seed.artist+" jaisi vibe");
+  }catch(e){P.playing=false;syncPlayerUI();toast("Radio ke liye gaane nahi mile")}
+  radioBusy=false;
 }
 function prev(){
   if(audio.currentTime>3&&P.mode==="preview"){audio.currentTime=0;return}
@@ -597,9 +793,11 @@ function syncPlayerUI(){
   updateFullBtn();syncPlayButtons();
 }
 function updateFullBtn(){
-  $("#btn-full").innerHTML=icon("external")+"<span>Full song</span>";
-  $("#np-full").innerHTML=icon("external")+(Store.data.ytKey?" Play full song":" Full song on YouTube");
-  $("#chip-full").textContent=Store.data.ytKey?"Full songs: on":"Full songs";
+  const playingFull=P.mode==="youtube";
+  $("#btn-full").innerHTML=icon(playingFull?"pause":"play")+"<span>"+(playingFull?"Full song playing":"Full song")+"</span>";
+  $("#np-full").innerHTML=icon(playingFull?"pause":"play")+(playingFull?" Full song playing":Store.data.ytKey?" Play full song":" Full song — 2 min setup");
+  $("#np-full").className="btn "+(playingFull?"btn-ghost":"btn-play");
+  $("#chip-full").textContent=Store.data.ytKey?"Full songs: on":"Full songs setup";
 }
 function markPlayingRows(){
   $$("[data-row]").forEach(r=>r.classList.toggle("playing",!!P.current&&r.dataset.row===P.current.id));
@@ -644,6 +842,78 @@ function extractAccent(url){
   img.src=url;
 }
 
+/* ---------- Lyrics: LRCLIB (free, CORS open) ---------- */
+const LYR={cache:{},current:null,lines:[],timer:null,open:false,
+  cleanTitle(t){return t.replace(/\s*[\(\[].*?[\)\]]\s*/g," ").replace(/\s+/g," ").trim()},
+  async fetchLyrics(track){
+    if(LYR.cache[track.id]!==undefined)return LYR.cache[track.id];
+    if(LYR.pending?.[track.id])return LYR.pending[track.id];
+    LYR.pending=LYR.pending||{};
+    const job=(async()=>{
+    const artists=(track.artist||"").split(/&|,/).map(a=>a.trim()).filter(Boolean);
+    const title=LYR.cleanTitle(track.title);
+    let data=null;
+    for(const artist of artists.slice(0,3)){
+      try{
+        const u="https://lrclib.net/api/get?"+new URLSearchParams({artist_name:artist,track_name:title});
+        const r=await fetch(u);if(r.ok){const d=await r.json();
+          if(d.plainLyrics){data=d;break}
+          if(!data&&(d.syncedLyrics||d.instrumental))data=d}
+      }catch(e){}
+    }
+    if(!data||(!data.plainLyrics&&!data.syncedLyrics)){
+      try{
+        const u="https://lrclib.net/api/search?"+new URLSearchParams({q:title+" "+(artists[0]||"")});
+        const r=await fetch(u);
+        if(r.ok){const arr=(await r.json())||[];
+          const score=x=>{let sc=0;const tn=(x.trackName||"").toLowerCase(),an=(x.artistName||"").toLowerCase();
+            if(tn===title.toLowerCase())sc+=4;else if(tn.includes(title.toLowerCase()))sc+=2;
+            artists.forEach(a=>{if(an.includes(a.toLowerCase()))sc+=2});
+            if(x.syncedLyrics)sc+=1;return sc};
+          data=arr.filter(x=>x.plainLyrics||x.syncedLyrics).sort((a,b)=>score(b)-score(a))[0]||null}
+      }catch(e){}
+    }
+    const out=data?{plain:data.plainLyrics||"",synced:data.syncedLyrics||"",instrumental:!!data.instrumental}:null;
+    LYR.cache[track.id]=out;return out;
+    })();
+    LYR.pending[track.id]=job;
+    try{return await job}finally{delete LYR.pending[track.id]}
+  },
+  parseSynced(txt){return txt.split("\n").map(line=>{
+    const m=line.match(/^\[(\d+):(\d+(?:\.\d+)?)\]\s?(.*)$/);
+    return m?{t:+m[1]*60+ +m[2],text:m[3]}:null}).filter(Boolean)},
+  async show(track){
+    const panel=$("#lyrics-panel"),body=$("#lyrics-body"),head=$("#lyrics-head");
+    panel.classList.add("show");LYR.open=true;LYR.current=track.id;
+    head.textContent="Lyrics \u00b7 loading\u2026";body.textContent="";
+    const lyr=await LYR.fetchLyrics(track);
+    if(LYR.current!==track.id)return;
+    if(!lyr||(!lyr.plain&&!lyr.synced)){
+      head.textContent="Lyrics";body.textContent=lyr?.instrumental?"Ye instrumental track hai.":"Is gaane ke lyrics nahi mile.";
+      LYR.lines=[];return;
+    }
+    LYR.lines=lyr.synced?LYR.parseSynced(lyr.synced):[];
+    if(LYR.lines.length){
+      head.textContent="Lyrics \u00b7 lines sync during the full song";
+      body.innerHTML=LYR.lines.map((l,i)=>`<div class="lyr-line" data-lyr="${i}">${esc(l.text)||"\u266a"}</div>`).join("");
+    }else{
+      head.textContent="Lyrics";body.textContent=lyr.plain;
+    }
+    LYR.startSync();
+  },
+  hide(){$("#lyrics-panel").classList.remove("show");LYR.open=false;clearInterval(LYR.timer)},
+  startSync(){clearInterval(LYR.timer);
+    LYR.timer=setInterval(()=>{
+      if(!LYR.open||!LYR.lines.length||P.mode!=="youtube"||!YT.player?.getCurrentTime)return;
+      const t=YT.player.getCurrentTime();let idx=-1;
+      for(let i=0;i<LYR.lines.length;i++){if(LYR.lines[i].t<=t)idx=i;else break}
+      $$("#lyrics-body .lyr-line").forEach((el,i)=>el.classList.toggle("on",i===idx));
+      const on=$("#lyrics-body .lyr-line.on");
+      if(on)on.scrollIntoView({block:"center",behavior:"smooth"});
+    },500);
+  }
+};
+function loadLyricsIfOpen(track){if(LYR.open&&track)LYR.show(track)}
 /* ---------- Full song: YouTube engine (reused from v1, optional key) ---------- */
 const YT={player:null,ready:false,
   async api(path,params){
@@ -664,9 +934,28 @@ const YT={player:null,ready:false,
   })},
   async playFull(track){
     const q=`${track.title} ${track.artist} official audio`;
-    const data=await YT.api("search",{part:"snippet",type:"video",videoCategoryId:"10",maxResults:"5",q});
-    const item=(data.items||[]).find(i=>i.id?.videoId);
-    if(!item)throw new Error("YouTube par ye gaana nahi mila");
+    const data=await YT.api("search",{part:"snippet",type:"video",videoCategoryId:"10",maxResults:"8",q});
+    const items=(data.items||[]).filter(i=>i.id?.videoId);
+    if(!items.length)throw new Error("YouTube par ye gaana nahi mila");
+    let durations={};
+    try{const vd=await YT.api("videos",{part:"contentDetails",id:items.map(i=>i.id.videoId).join(",")});
+      (vd.items||[]).forEach(v=>{const m=/PT(?:(\d+)H)?(?:(\d+)M)?(?:(\d+)S)?/.exec(v.contentDetails?.duration||"");
+        if(m)durations[v.id]=((+m[1]||0)*3600+(+m[2]||0)*60+(+m[3]||0))*1000});
+    }catch(e){}
+    const titleWords=LYR.cleanTitle(track.title).toLowerCase().split(/\s+/).filter(w=>w.length>2);
+    const firstArtist=(track.artist||"").split(/&|,/)[0].trim().toLowerCase();
+    const score=i=>{const t=(i.snippet?.title||"").toLowerCase(),ch=(i.snippet?.channelTitle||"").toLowerCase();
+      let sc=0;titleWords.forEach(w=>{if(t.includes(w))sc+=2});
+      if(firstArtist&&t.includes(firstArtist))sc+=3;
+      if(firstArtist&&ch.includes(firstArtist))sc+=3;
+      if(/official audio|official music video|official video/.test(t))sc+=3;
+      if(/lyric/.test(t))sc+=1;
+      if(/cover|karaoke|remix|slowed|reverb|8d|nightcore|live|reaction/.test(t))sc-=5;
+      const d=durations[i.id.videoId];
+      if(d&&track.durationMs){const diff=Math.abs(d-track.durationMs)/1000;
+        sc+=diff<12?4:diff<35?2:diff>150?-4:0}
+      return sc};
+    const item=items.sort((a,b)=>score(b)-score(a))[0];
     await YT.loadApi();
     $("#yt-dock").classList.add("show");openNp();
     audio.pause();P.mode="youtube";P.ytId=item.id.videoId;
@@ -679,6 +968,7 @@ const YT={player:null,ready:false,
           onError:()=>{toast("Ye video embed blocked hai — agla try kar raha hoon");next(true)}}});
     }else{YT.player.loadVideoById(P.ytId)}
     P.playing=true;syncPlayerUI();
+    toast("Full song chal raha hai: "+track.title);
   }
 };
 function stopYouTube(hide=true){
@@ -686,17 +976,47 @@ function stopYouTube(hide=true){
   if(hide)$("#yt-dock").classList.remove("show");
   if(P.mode==="youtube")P.mode="preview";
 }
+let pendingFullTrack=null;
 async function fullSong(track){
   if(!track)return;
   if(!P.current||P.current.id!==track.id){P.queue=[track,...P.queue.filter(t=>t.id!==track.id)];P.index=0;P.current=track;extractAccent(track.art);Store.addRecent(track)}
   if(Store.data.ytKey){
-    toast("Full song dhoondh raha hoon…");
-    try{await YT.playFull(track)}catch(e){toast(e.message);openYtSearch(track)}
+    toast("Full song dhoondh raha hoon\u2026");
+    try{await YT.playFull(track)}catch(e){toast(e.message)}
   }else{
-    openYtSearch(track);
-    toast("Full song YouTube par khula. App ke andar chalane ke liye Settings me free key lagao.");
+    pendingFullTrack=track;openSetupModal();
   }
   syncPlayerUI();
+}
+function openSetupModal(){
+  $("#setup-modal").classList.add("open");
+  const st=$("#setup-status");st.className="setup-status";st.textContent="";
+  $("#setup-key").value=Store.data.ytKey||"";
+  setTimeout(()=>$("#setup-key").focus(),80);
+}
+function closeSetupModal(){$("#setup-modal").classList.remove("open")}
+async function testAndSaveKey(){
+  const key=$("#setup-key").value.trim();const st=$("#setup-status");const btn=$("#setup-test");
+  if(!key){st.className="setup-status err";st.textContent="Pehle key paste karo — step 3 me copy ki thi.";return}
+  btn.disabled=true;btn.textContent="Checking\u2026";st.className="setup-status";st.textContent="";
+  try{
+    const url=new URL("https://www.googleapis.com/youtube/v3/search");
+    Object.entries({part:"snippet",type:"video",maxResults:"1",q:"tum hi ho",key}).forEach(([k,v])=>url.searchParams.set(k,v));
+    const res=await fetch(url);const data=await res.json().catch(()=>({}));
+    if(!res.ok){
+      const reason=data?.error?.errors?.[0]?.reason||"";
+      throw new Error(reason==="quotaExceeded"?"Key sahi hai par aaj ki free limit khatam hai — kal chalegi."
+        :res.status===400||res.status===403?"Key accept nahi hui. Check karo: YouTube Data API v3 Enable kiya tha? Aur key poori copy hui hai?"
+        :"Check fail hua ("+res.status+"). Internet dekh ke phir try karo.");
+    }
+    Store.data.ytKey=key;Store.save();
+    st.className="setup-status ok";st.textContent="Key kaam kar rahi hai. Full songs ab Swara ke andar chalenge.";
+    updateFullBtn();toast("Full songs on ho gaye");
+    const track=pendingFullTrack;pendingFullTrack=null;
+    setTimeout(()=>{closeSetupModal();if(track)fullSong(track)},900);
+  }catch(e){
+    st.className="setup-status err";st.textContent=e.message;
+  }finally{btn.disabled=false;btn.textContent="Test key"}
 }
 function openYtSearch(track){
   window.open("https://www.youtube.com/results?search_query="+encodeURIComponent(`${track.title} ${track.artist}`),"_blank","noopener");
@@ -746,6 +1066,31 @@ const SP={token:null,player:null,deviceId:null,
 };
 SP.loadTokens();
 
+/* ---------- Share / sleep / install ---------- */
+async function shareSong(track){
+  if(!track)return;
+  const url=track.link||("https://www.youtube.com/results?search_query="+encodeURIComponent(track.title+" "+track.artist));
+  const text=`${track.title} \u2014 ${track.artist}`;
+  if(navigator.share){try{await navigator.share({title:text,text,url});return}catch(e){if(e.name==="AbortError")return}}
+  try{await navigator.clipboard.writeText(text+"\n"+url);toast("Song link copy ho gaya")}
+  catch(e){prompt("Song link:",url)}
+}
+const SLEEP={mins:0,timer:null,endsAt:0,
+  cycle(){const opts=[0,15,30,45,60];const i=opts.indexOf(SLEEP.mins);
+    SLEEP.set(opts[(i+1)%opts.length])},
+  set(mins){clearTimeout(SLEEP.timer);SLEEP.mins=mins;
+    const b=$("#sleep-btn");b.classList.toggle("on",mins>0);
+    b.innerHTML=icon("moon")+"<span>"+(mins?mins+"m":"Sleep")+"</span>";
+    if(mins){SLEEP.endsAt=Date.now()+mins*60000;
+      SLEEP.timer=setTimeout(()=>{audio.pause();if(YT.player?.pauseVideo)YT.player.pauseVideo();
+        P.playing=false;syncPlayerUI();SLEEP.set(0);toast("Sleep timer: music band. Good night, Vansh.")},mins*60000);
+      toast("Sleep timer: "+mins+" minute me music band ho jayega");
+    }else toast("Sleep timer off");
+  }
+};
+let installPrompt=null;
+window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();installPrompt=e;
+  $("#chip-install").style.display="";});
 /* ---------- Navigation ---------- */
 const NAV=[["home","Home","home"],["search","Search","search"],["library","Your Library","library"],["liked","Liked Songs","heart"],["settings","Settings","gear"]];
 function renderNav(){
@@ -758,7 +1103,7 @@ function renderSidebar(){
   const pls=Store.data.playlists;
   $("#side-playlists").innerHTML=pls.length?pls.map(pl=>{
     const cover=pl.tracks[0]?.artSmall;
-    return `<button class="side-pl" data-open-pl="${pl.id}">${cover?`<img src="${esc(cover)}" alt="">`:`<span class="pl-fallback">${esc(pl.name[0]||"S")}</span>`}<span><b>${esc(pl.name)}</b><small>${pl.tracks.length} songs</small></span></button>`;
+    return `<button class="side-pl" data-open-pl="${pl.id}">${cover?`<img src="${esc(cover)}" alt="">`:`<span class="pl-fallback">${esc(pl.name[0]||"S")}</span>`}<span><b>${esc(pl.name)}</b><small>${pl.tracks.length} song${pl.tracks.length===1?"":"s"}</small></span></button>`;
   }).join(""):`<p class="side-empty">No playlists yet.<br>Tap + to make your first.</p>`;
 }
 function go(view,arg){
@@ -771,6 +1116,8 @@ function go(view,arg){
       (Store.data.liked.length?rowsHtml(Store.data.liked):emptyHtml("No liked songs yet","Tap the heart on any song and it will live here."));
   }
   else if(view==="playlist")viewPlaylist(arg);
+  else if(view==="artist")viewArtist(arg?.id,arg?.name||"Artist");
+  else if(view==="album")viewAlbum(arg?.id,arg?.name||"",arg?.artist||"");
   else if(view==="settings")viewSettings();
 }
 function openNp(){if(P.current){$("#np").classList.add("open");syncPlayerUI()}}
@@ -781,6 +1128,10 @@ function openMenu(anchor,track){
   const menu=$("#menu");const pls=Store.data.playlists;
   menu.innerHTML=`<div class="menu-head">${esc(track.title.slice(0,34))}</div>
     <button data-act="full">${icon("external")}&nbsp; Full song</button>
+    <button data-act="lyrics">${icon("mic")}&nbsp; Lyrics</button>
+    <button data-act="artist">Go to artist</button>
+    <button data-act="album">Go to album</button>
+    <button data-act="share">${icon("share")}&nbsp; Share song</button>
     <button data-act="like">${icon("heart",Store.isLiked(track.id))}&nbsp; ${Store.isLiked(track.id)?"Remove from Liked":"Add to Liked Songs"}</button>
     <div class="menu-head">Add to playlist</div>
     ${pls.map(pl=>`<button data-act="pl" data-pl="${pl.id}">${esc(pl.name)}</button>`).join("")}
@@ -794,6 +1145,10 @@ function openMenu(anchor,track){
     menu.classList.remove("open");
     const act=b.dataset.act;
     if(act==="full")fullSong(track);
+    else if(act==="lyrics"){if(!P.current||P.current.id!==track.id)playFrom([track],0);openNp();LYR.show(track)}
+    else if(act==="artist")go("artist",{id:track.artistId,name:(track.artist||"").split(/&|,/)[0].trim()});
+    else if(act==="album")go("album",{id:track.collectionId,name:track.album,artist:track.artist});
+    else if(act==="share")shareSong(track);
     else if(act==="like"){const on=Store.toggleLike(track);toast(on?"Added to Liked Songs":"Removed from Liked");syncPlayerUI();refreshLikeButtons()}
     else if(act==="pl"){const r2=Store.addToPlaylist(b.dataset.pl,track);
       toast(r2==="dup"?"Ye gaana pehle se playlist me hai":"Playlist me add ho gaya");renderSidebar()}
@@ -813,6 +1168,15 @@ document.addEventListener("click",e=>{
 
 /* ---------- Global click handling ---------- */
 document.addEventListener("click",e=>{
+  const filter=e.target.closest("[data-filter]");
+  if(filter){state.searchFilter=filter.dataset.filter;viewSearch(state.searchTerm);return}
+  const artistPage=e.target.closest("[data-artist-page]");
+  if(artistPage){go("artist",{id:+artistPage.dataset.artistPage||null,name:artistPage.dataset.artistName});return}
+  const albumPage=e.target.closest("[data-album-page]");
+  if(albumPage){go("album",{id:+albumPage.dataset.albumPage||null,name:albumPage.dataset.albumName,artist:albumPage.dataset.albumArtist});return}
+  const artistLink=e.target.closest("[data-artist]");
+  if(artistLink){e.stopPropagation();const [lid,i]=artistLink.dataset.artist.split(":");const t=state.lists[lid]?.[+i];
+    if(t)go("artist",{id:t.artistId,name:(t.artist||"").split(/&|,/)[0].trim()});return}
   const nav=e.target.closest("[data-nav]");if(nav){go(nav.dataset.nav);return}
   const openPl=e.target.closest("[data-open-pl]");if(openPl){go("playlist",openPl.dataset.openPl);return}
   const like=e.target.closest("[data-like]");
@@ -843,7 +1207,7 @@ $("#search-input").addEventListener("input",e=>{
 $("#search-input").addEventListener("keydown",e=>{
   if(e.key==="Enter"){const term=e.target.value.trim();if(term){state.searchTerm=term;go("search",term)}}
 });
-$("#chip-full").onclick=()=>go("settings");
+$("#chip-full").onclick=()=>Store.data.ytKey?go("settings"):openSetupModal();
 $("#side-new-pl").onclick=createPlaylistFlow;
 $("#btn-play").onclick=togglePlay;
 $("#p-play-m").onclick=togglePlay;
@@ -859,18 +1223,53 @@ $("#np-play").onclick=togglePlay;
 $("#btn-expand").onclick=openNp;
 $("#p-art").onclick=openNp;
 $("#np-close").onclick=closeNp;
+$("#np-artist").classList.add("artist-link");$("#np-artist").title="Artist page";
+$("#np-artist").onclick=()=>{if(P.current){closeNp();go("artist",{id:P.current.artistId,name:(P.current.artist||"").split(/&|,/)[0].trim()})}};
+$("#np-lyrics").onclick=()=>{if(!P.current)return;LYR.open?LYR.hide():LYR.show(P.current)};
+$("#np-share").onclick=()=>shareSong(P.current);
+$("#setup-close").innerHTML=icon("close");
+$("#setup-close").onclick=closeSetupModal;
+$("#setup-modal").addEventListener("click",e=>{if(e.target.id==="setup-modal")closeSetupModal()});
+$("#setup-test").onclick=testAndSaveKey;
+$("#setup-key").addEventListener("keydown",e=>{if(e.key==="Enter")testAndSaveKey()});
+$("#setup-youtube").onclick=()=>{const t=pendingFullTrack||P.current;closeSetupModal();
+  if(t){openYtSearch(t);toast("YouTube par khula. Key lagate hi yehi gaana app ke andar chalega.")}};
+$("#sleep-btn").onclick=()=>SLEEP.cycle();
+$("#chip-install").onclick=async()=>{if(!installPrompt)return;installPrompt.prompt();
+  const choice=await installPrompt.userChoice;if(choice.outcome==="accepted")$("#chip-install").style.display="none";
+  installPrompt=null};
 document.addEventListener("keydown",e=>{
-  if(e.key==="Escape"){closeNp();$("#menu").classList.remove("open")}
-  if(e.code==="Space"&&!/INPUT|TEXTAREA/.test(document.activeElement.tagName)){e.preventDefault();togglePlay()}
+  if(e.key==="Escape"){closeNp();closeSetupModal();$("#menu").classList.remove("open")}
+  if(/INPUT|TEXTAREA/.test(document.activeElement.tagName))return;
+  if(e.code==="Space"){e.preventDefault();togglePlay()}
+  else if(e.key==="ArrowRight"){e.preventDefault();
+    if(P.mode==="youtube"&&YT.player?.seekTo)YT.player.seekTo(YT.player.getCurrentTime()+10,true);
+    else audio.currentTime=Math.min((audio.duration||30),audio.currentTime+10)}
+  else if(e.key==="ArrowLeft"){e.preventDefault();
+    if(P.mode==="youtube"&&YT.player?.seekTo)YT.player.seekTo(Math.max(0,YT.player.getCurrentTime()-10),true);
+    else audio.currentTime=Math.max(0,audio.currentTime-10)}
+  else if(e.key==="ArrowUp"){e.preventDefault();setVolume(Math.min(1,Store.data.volume+.1))}
+  else if(e.key==="ArrowDown"){e.preventDefault();setVolume(Math.max(0,Store.data.volume-.1))}
+  else if(e.key==="n"||e.key==="N")next(false);
+  else if(e.key==="p"||e.key==="P")prev();
+  else if(e.key==="l"||e.key==="L"){if(P.current){Store.toggleLike(P.current);syncPlayerUI();refreshLikeButtons()}}
 });
+function setVolume(v){Store.data.volume=v;Store.save();audio.volume=v;
+  const el=$("#vol");el.value=Math.round(v*100);el.style.setProperty("--fill",el.value+"%");
+  if(YT.player?.setVolume)YT.player.setVolume(Math.round(v*100))}
 function paintStaticIcons(){
   $("#btn-shuffle").innerHTML=icon("shuffle");$("#btn-prev").innerHTML=icon("prev");
   $("#btn-next").innerHTML=icon("next");$("#btn-repeat").innerHTML=icon("repeat");
   $("#vol-ic").innerHTML=icon("vol");$("#btn-expand").innerHTML=icon("expand");
   $("#np-close").innerHTML=icon("close");
+  $("#np-lyrics").innerHTML=icon("mic")+" Lyrics";
+  $("#np-share").innerHTML=icon("share");
+  $("#sleep-btn").innerHTML=icon("moon")+"<span>Sleep</span>";
   const vol=$("#vol");vol.value=Math.round(Store.data.volume*100);vol.style.setProperty("--fill",vol.value+"%");
   audio.volume=Store.data.volume;
-  if(matchMedia("(max-width:860px)").matches)$("#p-play-m").style.display="grid";
+  const mq=matchMedia("(max-width:860px)");
+  const applyMq=()=>{$("#p-play-m").style.display=mq.matches?"grid":"none"};
+  applyMq();mq.addEventListener?.("change",applyMq);
 }
 (async function init(){
   paintStaticIcons();renderNav();renderSidebar();syncPlayerUI();
