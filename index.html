@@ -240,22 +240,6 @@ body:not(.paused) .np-eq i{animation:np-eq .8s ease-in-out infinite alternate}
 .switch.on::after{left:25px;background:#000}
 kbd{background:var(--panel2);border:1px solid var(--line);border-bottom-width:2px;padding:2px 8px;border-radius:6px;font-size:12px;font-family:inherit}
 #sleep-btn.on{color:var(--accent);border-color:rgba(255,255,255,.4)}
-#setup-modal{position:fixed;inset:0;z-index:100;display:none;align-items:center;justify-content:center;background:rgba(0,0,0,.72);backdrop-filter:blur(8px);padding:18px}
-#setup-modal.open{display:flex}
-.setup-card{background:#17171a;border:1px solid var(--line);border-radius:22px;max-width:560px;width:100%;max-height:92dvh;overflow-y:auto;padding:30px}
-.setup-card h2{font-size:26px;font-weight:900;letter-spacing:-.02em;margin-bottom:8px}
-.setup-card .lede{color:var(--muted);font-size:14.5px;line-height:1.65;margin-bottom:20px}
-.setup-step{display:flex;gap:14px;margin-bottom:16px}
-.setup-step .num{width:28px;height:28px;border-radius:50%;background:#fff;color:#000;font-weight:900;font-size:14px;display:grid;place-items:center;flex:none;margin-top:1px}
-.setup-step p{font-size:14.5px;line-height:1.6;color:var(--muted)}
-.setup-step b{color:var(--text)}
-.setup-step a{color:var(--text);font-weight:750;text-decoration:underline;text-underline-offset:3px}
-.setup-status{display:none;border-radius:12px;padding:13px 16px;font-size:14px;font-weight:650;line-height:1.55;margin-top:14px}
-.setup-status.ok{display:block;background:rgba(34,197,94,.14);color:#86efac}
-.setup-status.err{display:block;background:rgba(244,63,94,.13);color:#fda4af}
-.setup-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
-.setup-close{float:right;width:38px;height:38px;border-radius:50%;background:var(--panel2);display:grid;place-items:center}
-.setup-close svg{width:17px;height:17px}
 @media (max-width:860px){
   #app{grid-template-columns:1fr;grid-template-rows:1fr auto var(--player-h)}
   #sidebar{display:none}
@@ -293,7 +277,7 @@ kbd{background:var(--panel2);border:1px solid var(--line);border-bottom-width:2p
     <nav id="side-nav"></nav>
     <div class="side-head"><span>YOUR PLAYLISTS</span><button id="side-new-pl" title="New playlist" aria-label="New playlist">+</button></div>
     <div id="side-playlists"></div>
-    <div class="side-foot">Real charts &amp; search, instant 30-second previews. Full songs via YouTube. Spotify connects with Premium.</div>
+    <div class="side-foot">Real charts &amp; search, instant 30-second previews. Full songs play directly inside Swara.</div>
   </aside>
   <main id="main">
     <div class="topbar">
@@ -302,7 +286,7 @@ kbd{background:var(--panel2);border:1px solid var(--line);border-bottom-width:2p
         <input id="search-input" type="search" placeholder="Search Hindi, Bhojpuri, Punjabi, English songs…" autocomplete="off">
       </label>
       <button class="chip" id="chip-install" style="display:none">Install app</button>
-      <button class="chip" id="chip-full" title="Full-song playback setup">Full songs</button>
+      <button class="chip" id="chip-full" title="Full songs play directly">Full songs</button>
     </div>
     <div class="view" id="view"></div>
   </main>
@@ -356,24 +340,6 @@ kbd{background:var(--panel2);border:1px solid var(--line);border-bottom-width:2p
     </div>
   </div>
 </div>
-<div id="setup-modal" role="dialog" aria-label="Full song setup">
-  <div class="setup-card">
-    <button class="setup-close" id="setup-close" aria-label="Close"></button>
-    <h2>Full songs, inside Swara</h2>
-    <p class="lede">Why this screen? The player can play a video only when it knows that video’s ID, and finding each song’s ID needs YouTube search — Google allows that only with a free key. One key, about 2 minutes, one time only. After this, tapping <b style="color:var(--text)">Full song</b> plays the complete video right here.</p>
-    <div class="setup-step"><span class="num">1</span><p>Open <a href="https://console.cloud.google.com" target="_blank" rel="noopener">console.cloud.google.com</a> and sign in with your Google account. If it asks, create a project — any name, like <b>Swara</b>.</p></div>
-    <div class="setup-step"><span class="num">2</span><p>Open <a href="https://console.cloud.google.com/apis/library/youtube.googleapis.com" target="_blank" rel="noopener">YouTube Data API v3</a> and tap <b>Enable</b>.</p></div>
-    <div class="setup-step"><span class="num">3</span><p>Open <a href="https://console.cloud.google.com/apis/credentials" target="_blank" rel="noopener">Credentials</a> → <b>Create credentials</b> → <b>API key</b>. Copy the key it shows.</p></div>
-    <div class="setup-step"><span class="num">4</span><p>Paste it here and tap <b>Test key</b>. Swara checks it live and starts your song.</p></div>
-    <div class="field"><input id="setup-key" type="password" placeholder="Paste your YouTube API key" autocomplete="off">
-    <button class="btn-solid" id="setup-test">Test key</button></div>
-    <div class="setup-status" id="setup-status"></div>
-    <div class="setup-actions">
-      <button class="btn-line" id="setup-youtube">Play on YouTube instead</button>
-    </div>
-    <p style="color:var(--faint);font-size:12.5px;line-height:1.6;margin-top:16px">The key is free, stays only in this browser, and is never sent anywhere except Google. Free quota is about 90 song searches a day.</p>
-  </div>
-</div>
 <div id="menu"></div>
 <div id="toast"></div>
 <audio id="audio" preload="auto"></audio>
@@ -412,7 +378,7 @@ function toast(msg){const t=$("#toast");t.textContent=msg;t.classList.add("show"
 
 /* ---------- Local store ---------- */
 const Store={
- key:"swara_v2",data:{liked:[],playlists:[],recents:[],recentSearches:[],ytKey:"",spClientId:"",volume:.85,radio:true,playCounts:{}},
+ key:"swara_v2",data:{liked:[],playlists:[],recents:[],recentSearches:[],ytKey:"",volume:.85,radio:true,playCounts:{}},
  load(){try{const d=JSON.parse(localStorage.getItem(this.key));if(d)this.data=Object.assign(this.data,d)}catch(e){}},
  save(){try{localStorage.setItem(this.key,JSON.stringify(this.data))}catch(e){}},
  isLiked(id){return this.data.liked.some(t=>t.id===id)},
@@ -795,30 +761,11 @@ function viewPlaylist(id){
   $("#pl-delete").onclick=()=>{if(confirm(`Delete playlist “${pl.name}”?`)){Store.deletePlaylist(id);renderSidebar();go("library");toast("Playlist deleted")}};
 }
 function viewSettings(){
-  const yt=Store.data.ytKey,sp=Store.data.spClientId;
   $("#view").innerHTML=`
-   <h1 class="page">Settings</h1><p class="sub">Swara works fully without any setup. These two are optional upgrades.</p>
+   <h1 class="page">Settings</h1><p class="sub">Swara works fully with no setup.</p>
    <div class="set-card">
-     <h3><span class="status-dot${yt?" on":""}"></span>Full songs via YouTube ${yt?"— connected":""}</h3>
-     <p><b>Full song</b> always plays directly — no setup needed. Without a key it opens the song on YouTube. Optional upgrade: add a free YouTube API key and full songs play inside Swara instead. Why a key at all? The player needs each video’s ID, and finding it needs YouTube search, which Google allows only with a free key. About 90 searches a day on the free quota — plenty for personal use.</p>
-     <ol>
-       <li>Open <code>console.cloud.google.com</code> and create a project (any name).</li>
-       <li>APIs &amp; Services → Library → enable <b>YouTube Data API v3</b>.</li>
-       <li>Credentials → Create credentials → <b>API key</b> → copy it.</li>
-       <li>Paste it below. It stays only in this browser.</li>
-     </ol>
-     <p><button class="btn-line" id="yt-guide">Open 2-minute setup guide</button></p>
-     <div class="field"><input id="yt-key" type="password" placeholder="Paste YouTube API key" value="${esc(yt)}">
-     <button class="btn-solid" id="yt-save">Save key</button>${yt?`<button class="btn-line" id="yt-clear">Remove</button>`:""}</div>
-   </div>
-   <div class="set-card">
-     <h3><span class="status-dot${SP.token?" on":""}"></span>Spotify ${SP.token?"— connected":"(needs Premium)"}</h3>
-     <p>Your Spotify account is free, and Spotify only allows other apps to play full songs for Premium accounts — so this stays off for now. If you ever take Premium: create an app at <code>developer.spotify.com/dashboard</code>, tick <b>Web API</b> + <b>Web Playback SDK</b>, add this exact Redirect URI:</p>
-     <p><code id="sp-redirect">${esc(location.origin+location.pathname)}</code> <button class="btn-line" id="sp-copy" style="padding:7px 14px">Copy</button></p>
-     <div class="field"><input id="sp-client" placeholder="Spotify Client ID" value="${esc(sp)}">
-     <button class="btn-solid" id="sp-login">${SP.token?"Reconnect":"Connect Spotify"}</button>
-     ${SP.token?`<button class="btn-line" id="sp-logout">Disconnect</button>`:""}</div>
-     <p style="margin-top:12px">No client secret is ever needed or asked for.</p>
+     <h3><span class="status-dot on"></span>Full songs</h3>
+     <p><b>Full song</b> plays the complete video directly inside Swara for catalogue songs. No setup needed.</p>
    </div>
    <div class="set-card">
      <div class="toggle-row"><div><h3>Radio autoplay</h3>
@@ -832,15 +779,8 @@ function viewSettings(){
    </div>
    <div class="set-card">
      <h3>About Swara</h3>
-     <p>Charts and search come live from Apple's public music catalogue (India store) — real songs, real artwork, official 30-second previews. Liked songs and playlists are stored only in this browser. Nothing is published anywhere.</p>
+     <p>Charts and search come live from Apple's public music catalogue (India store) — real songs, real artwork, official 30-second previews. Liked songs and playlists are stored only in this browser.</p>
    </div>`;
-  $("#yt-guide").onclick=openSetupModal;
-  $("#yt-save").onclick=()=>{Store.data.ytKey=$("#yt-key").value.trim();Store.save();toast(Store.data.ytKey?"YouTube key saved — Full song now plays inside Swara":"Key cleared");viewSettings();updateFullBtn()};
-  const yc=$("#yt-clear");if(yc)yc.onclick=()=>{Store.data.ytKey="";Store.save();viewSettings();updateFullBtn()};
-  $("#sp-copy").onclick=()=>{navigator.clipboard?.writeText(location.origin+location.pathname);toast("Redirect URI copied")};
-  $("#sp-login").onclick=()=>{Store.data.spClientId=$("#sp-client").value.trim();Store.save();
-    if(!Store.data.spClientId){toast("Paste your Spotify Client ID first");return}SP.login()};
-  const so=$("#sp-logout");if(so)so.onclick=()=>{SP.logout();viewSettings()};
   $("#radio-switch").onclick=e=>{Store.data.radio=!Store.data.radio;Store.save();
     e.currentTarget.classList.toggle("on",Store.data.radio);toast("Radio autoplay "+(Store.data.radio?"on":"off"))};
 }
@@ -1132,7 +1072,6 @@ function stopYouTube(hide=true){
   if(hide)$("#yt-dock").classList.remove("show");
   if(P.mode==="youtube")P.mode="preview";
 }
-let pendingFullTrack=null;
 async function fullSong(track){
   if(!track)return;
   if(!P.current||P.current.id!==track.id){P.queue=[track,...P.queue.filter(t=>t.id!==track.id)];P.index=0;P.current=track;extractAccent(track.art);Store.addRecent(track)}
@@ -1147,84 +1086,11 @@ async function fullSong(track){
   }
   syncPlayerUI();
 }
-function openSetupModal(){
-  $("#setup-modal").classList.add("open");
-  const st=$("#setup-status");st.className="setup-status";st.textContent="";
-  $("#setup-key").value=Store.data.ytKey||"";
-  setTimeout(()=>$("#setup-key").focus(),80);
-}
-function closeSetupModal(){$("#setup-modal").classList.remove("open")}
-async function testAndSaveKey(){
-  const key=$("#setup-key").value.trim();const st=$("#setup-status");const btn=$("#setup-test");
-  if(!key){st.className="setup-status err";st.textContent="Paste the key first \u2014 you copied it in step 3.";return}
-  btn.disabled=true;btn.textContent="Checking\u2026";st.className="setup-status";st.textContent="";
-  try{
-    const url=new URL("https://www.googleapis.com/youtube/v3/search");
-    Object.entries({part:"snippet",type:"video",maxResults:"1",q:"tum hi ho",key}).forEach(([k,v])=>url.searchParams.set(k,v));
-    const res=await fetch(url);const data=await res.json().catch(()=>({}));
-    if(!res.ok){
-      const reason=data?.error?.errors?.[0]?.reason||"";
-      throw new Error(reason==="quotaExceeded"?"Key is valid but today\u2019s free limit is finished \u2014 it works again tomorrow."
-        :res.status===400||res.status===403?"Key not accepted. Check: did you Enable YouTube Data API v3, and copy the full key?"
-        :"Check failed ("+res.status+"). Check your internet and try again.");
-    }
-    Store.data.ytKey=key;Store.save();
-    st.className="setup-status ok";st.textContent="Key works. Full songs will now play inside Swara.";
-    updateFullBtn();toast("Full songs now play inside Swara");
-    const track=pendingFullTrack;pendingFullTrack=null;
-    setTimeout(()=>{closeSetupModal();if(track)fullSong(track)},900);
-  }catch(e){
-    st.className="setup-status err";st.textContent=e.message;
-  }finally{btn.disabled=false;btn.textContent="Test key"}
-}
 function openYtWatch(videoId){window.open("https://www.youtube.com/watch?v="+encodeURIComponent(videoId),"_blank","noopener")}
 function openYtSearch(track){
   window.open("https://www.youtube.com/results?search_query="+encodeURIComponent(`${track.title} ${track.artist} official audio` ),"_blank","noopener");
 }
 
-/* ---------- Spotify PKCE (reused from v1; Premium-gated by Spotify) ---------- */
-const SP={token:null,player:null,deviceId:null,
-  scopes:"streaming user-read-email user-read-private user-library-read user-library-modify playlist-read-private playlist-read-collaborative playlist-modify-private playlist-modify-public user-read-playback-state user-modify-playback-state user-read-currently-playing user-read-recently-played user-top-read",
-  random(len){const ch="ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-._~";
-    const a=new Uint8Array(len);crypto.getRandomValues(a);return[...a].map(x=>ch[x%ch.length]).join("")},
-  async challenge(verifier){
-    const digest=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(verifier));
-    return btoa(String.fromCharCode(...new Uint8Array(digest))).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");
-  },
-  async login(){
-    const verifier=SP.random(64),st=SP.random(24);
-    sessionStorage.setItem("swara_pkce_verifier",verifier);
-    sessionStorage.setItem("swara_oauth_state",st);
-    const params=new URLSearchParams({client_id:Store.data.spClientId,response_type:"code",
-      redirect_uri:location.origin+location.pathname,scope:SP.scopes,state:st,
-      code_challenge_method:"S256",code_challenge:await SP.challenge(verifier)});
-    location.href="https://accounts.spotify.com/authorize?"+params;
-  },
-  async handleRedirect(){
-    const q=new URLSearchParams(location.search);const code=q.get("code");
-    if(!code)return;
-    history.replaceState({},"",location.pathname);
-    if(q.get("state")!==sessionStorage.getItem("swara_oauth_state")){toast("Spotify login state mismatch \u2014 try again");return}
-    try{
-      const res=await fetch("https://accounts.spotify.com/api/token",{method:"POST",
-        headers:{"Content-Type":"application/x-www-form-urlencoded"},
-        body:new URLSearchParams({client_id:Store.data.spClientId,grant_type:"authorization_code",code,
-          redirect_uri:location.origin+location.pathname,code_verifier:sessionStorage.getItem("swara_pkce_verifier")||""})});
-      const d=await res.json();
-      if(!res.ok)throw new Error(d.error_description||"token exchange failed");
-      SP.saveTokens(d);toast("Spotify connected");
-    }catch(e){toast("Spotify login failed: "+e.message)}
-  },
-  saveTokens(d){
-    SP.token=d.access_token;
-    localStorage.setItem("swara_sp_tokens",JSON.stringify({access:d.access_token,refresh:d.refresh_token,
-      exp:Date.now()+(d.expires_in||3600)*1000}));
-  },
-  loadTokens(){try{const d=JSON.parse(localStorage.getItem("swara_sp_tokens"));
-    if(d&&d.exp>Date.now()+60000)SP.token=d.access}catch(e){}},
-  logout(){SP.token=null;localStorage.removeItem("swara_sp_tokens");toast("Spotify disconnected")}
-};
-SP.loadTokens();
 
 /* ---------- Share / sleep / install ---------- */
 async function shareSong(track){
@@ -1402,19 +1268,12 @@ $("#np-artist").classList.add("artist-link");$("#np-artist").title="Artist page"
 $("#np-artist").onclick=()=>{if(P.current){closeNp();go("artist",{id:P.current.artistId,name:(P.current.artist||"").split(/&|,/)[0].trim()})}};
 $("#np-lyrics").onclick=()=>{if(!P.current)return;LYR.open?LYR.hide():LYR.show(P.current)};
 $("#np-share").onclick=()=>shareSong(P.current);
-$("#setup-close").innerHTML=icon("close");
-$("#setup-close").onclick=closeSetupModal;
-$("#setup-modal").addEventListener("click",e=>{if(e.target.id==="setup-modal")closeSetupModal()});
-$("#setup-test").onclick=testAndSaveKey;
-$("#setup-key").addEventListener("keydown",e=>{if(e.key==="Enter")testAndSaveKey()});
-$("#setup-youtube").onclick=()=>{const t=pendingFullTrack||P.current;closeSetupModal();
-  if(t){openYtSearch(t);toast("Opened on YouTube. Add the key and this song plays inside Swara.")}};
 $("#sleep-btn").onclick=()=>SLEEP.cycle();
 $("#chip-install").onclick=async()=>{if(!installPrompt)return;installPrompt.prompt();
   const choice=await installPrompt.userChoice;if(choice.outcome==="accepted")$("#chip-install").style.display="none";
   installPrompt=null};
 document.addEventListener("keydown",e=>{
-  if(e.key==="Escape"){closeNp();closeSetupModal();$("#menu").classList.remove("open")}
+  if(e.key==="Escape"){closeNp();$("#menu").classList.remove("open")}
   if(/INPUT|TEXTAREA/.test(document.activeElement.tagName))return;
   if(e.code==="Space"){e.preventDefault();togglePlay()}
   else if(e.key==="ArrowRight"){e.preventDefault();
@@ -1449,7 +1308,6 @@ function paintStaticIcons(){
 (async function init(){
   paintStaticIcons();renderNav();renderSidebar();syncPlayerUI();
   document.body.classList.add("paused");
-  await SP.handleRedirect();
   go("home");
   if("serviceWorker" in navigator&&location.protocol.startsWith("http"))
     navigator.serviceWorker.register("sw.js").catch(()=>{});
