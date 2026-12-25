@@ -30,7 +30,7 @@ img{display:block}
 #app{display:grid;grid-template-columns:var(--sidebar) 1fr;grid-template-rows:1fr var(--player-h);height:100dvh}
 #sidebar{grid-row:1;background:#000;border-right:1px solid var(--line);display:flex;flex-direction:column;padding:22px 14px 14px;gap:4px;overflow-y:auto}
 .logo{display:flex;align-items:center;gap:11px;padding:2px 10px 20px}
-.logo-mark{width:36px;height:36px;border-radius:10px;background:var(--accent);color:var(--accent-ink);display:grid;place-items:center;font-weight:900;font-size:19px;transition:background .5s}
+.logo-mark{width:40px;height:40px;border-radius:11px;display:block}
 .logo b{font-size:21px;font-weight:800;letter-spacing:-.02em}
 .logo small{display:block;color:var(--faint);font-size:11px;font-weight:600;letter-spacing:.04em}
 .nav-item{display:flex;align-items:center;gap:13px;width:100%;text-align:left;padding:11px 12px;border-radius:10px;font-size:15px;font-weight:650;color:var(--muted);transition:color .15s,background .15s}
@@ -167,6 +167,19 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:13px;heigh
 #np-bg{position:absolute;inset:-60px;background-size:cover;background-position:center;filter:blur(70px) saturate(1.6) brightness(.5);transform:scale(1.2)}
 #np-in{position:relative;height:100%;display:grid;grid-template-columns:minmax(300px,520px) minmax(300px,460px);gap:56px;align-items:center;justify-content:center;padding:44px}
 #np-art{width:100%;aspect-ratio:1;border-radius:18px;object-fit:cover;box-shadow:0 40px 100px rgba(0,0,0,.75)}
+.np-art-wrap{position:relative;border-radius:18px;overflow:hidden;box-shadow:0 40px 100px rgba(0,0,0,.75)}
+.np-art-wrap #np-art{box-shadow:none;display:block}
+body:not(.paused) #np.open .np-art-wrap #np-art{animation:canvas-drift 14s ease-in-out infinite alternate}
+@keyframes canvas-drift{from{transform:scale(1.02) translate(0,0)}to{transform:scale(1.13) translate(-1.6%,1.2%)}}
+.np-art-wrap::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(0,0,0,.55));pointer-events:none}
+.np-eq{position:absolute;left:20px;bottom:18px;display:flex;align-items:flex-end;gap:5px;height:34px;z-index:2}
+.np-eq i{width:6px;border-radius:3px;background:#fff;height:30%;opacity:.92}
+body:not(.paused) .np-eq i{animation:np-eq .8s ease-in-out infinite alternate}
+.np-eq i:nth-child(2){animation-delay:.14s}.np-eq i:nth-child(3){animation-delay:.28s}
+.np-eq i:nth-child(4){animation-delay:.1s}.np-eq i:nth-child(5){animation-delay:.36s}
+@keyframes np-eq{from{height:18%}to{height:100%}}
+.np-watermark{position:absolute;right:16px;bottom:16px;width:38px;height:38px;border-radius:10px;opacity:.9;z-index:2}
+@media (prefers-reduced-motion:reduce){body:not(.paused) #np.open .np-art-wrap #np-art,body:not(.paused) .np-eq i{animation:none}}
 #np .kicker{font-size:12px;font-weight:850;letter-spacing:.18em;text-transform:uppercase;color:rgba(255,255,255,.65)}
 #np-title{font-size:clamp(30px,3.6vw,46px);font-weight:900;letter-spacing:-.03em;line-height:1.05;margin:10px 0 8px;text-wrap:balance}
 #np-artist{font-size:18px;font-weight:650;color:rgba(255,255,255,.82)}
@@ -193,6 +206,23 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:13px;heigh
 .filter-row{display:flex;gap:9px;margin:4px 0 22px;flex-wrap:wrap}
 .filter-chip{padding:9px 18px;border-radius:999px;background:var(--panel2);border:1px solid var(--line);font-size:13.5px;font-weight:750;color:var(--muted)}
 .filter-chip.active{background:#fff;color:#000;border-color:#fff}
+.see-all{color:var(--muted);font-size:13px;font-weight:800;padding:7px 14px;border-radius:999px;border:1px solid var(--line);background:var(--panel)}
+.see-all:hover{color:#fff;border-color:#444}
+.shelf-slot{min-height:120px}
+.slot-skel{display:grid;grid-auto-flow:column;grid-auto-columns:172px;gap:18px;overflow:hidden}
+.slot-skel .skel{height:215px}
+.browse-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:16px;margin-bottom:38px}
+.browse-tile{position:relative;text-align:left;border-radius:16px;padding:22px;min-height:118px;overflow:hidden;color:#fff;transition:transform .18s}
+.browse-tile:hover{transform:translateY(-3px)}
+.browse-tile b{font-size:21px;font-weight:900;letter-spacing:-.02em;display:block;position:relative;z-index:1}
+.browse-tile small{opacity:.85;font-weight:700;font-size:12.5px;position:relative;z-index:1}
+.browse-tile::after{content:"";position:absolute;right:-34px;bottom:-44px;width:130px;height:130px;border-radius:50%;background:rgba(255,255,255,.16)}
+.load-more{display:block;margin:26px auto 10px;padding:13px 34px;border-radius:999px;background:#fff;color:#000;font-weight:850;font-size:14.5px}
+.load-more:disabled{opacity:.5}
+.chip-row{display:flex;gap:9px;flex-wrap:wrap;margin:4px 0 22px}
+.chip-row .lbl{color:var(--faint);font-size:12.5px;font-weight:800;align-self:center;letter-spacing:.06em}
+.search-chip{padding:8px 15px;border-radius:999px;background:var(--panel2);border:1px solid var(--line);font-size:13px;font-weight:750;color:var(--muted)}
+.search-chip:hover{color:#fff;border-color:#444}
 .artist-link{cursor:pointer}
 .artist-link:hover{text-decoration:underline;color:var(--text)}
 .card .art-wrap.round{border-radius:50%}
@@ -249,7 +279,7 @@ kbd{background:var(--panel2);border:1px solid var(--line);border-bottom-width:2p
   #mobile-nav button svg{width:22px;height:22px}
   #mobile-nav button.active{color:var(--text)}
   #np-in{grid-template-columns:1fr;gap:24px;padding:64px 22px 30px;overflow-y:auto;align-content:start}
-  #np-art{max-width:400px;margin:0 auto}
+  .np-art-wrap{max-width:400px;margin:0 auto;width:100%}
   .chip{padding:8px 13px}
   #p-like{display:none}
   .p-right{gap:2px}
@@ -259,7 +289,7 @@ kbd{background:var(--panel2);border:1px solid var(--line);border-bottom-width:2p
 <body>
 <div id="app">
   <aside id="sidebar">
-    <div class="logo"><div class="logo-mark">S</div><div><b>Swara</b><small>YOUR MUSIC, INSTANTLY</small></div></div>
+    <div class="logo"><img class="logo-mark" src="icon.svg" alt="Swara logo"><div><b>Swara</b><small>YOUR MUSIC, INSTANTLY</small></div></div>
     <nav id="side-nav"></nav>
     <div class="side-head"><span>YOUR PLAYLISTS</span><button id="side-new-pl" title="New playlist" aria-label="New playlist">+</button></div>
     <div id="side-playlists"></div>
@@ -306,7 +336,7 @@ kbd{background:var(--panel2);border:1px solid var(--line);border-bottom-width:2p
   <div id="np-bg"></div>
   <button id="np-close" aria-label="Close now playing"></button>
   <div id="np-in">
-    <img id="np-art" alt="Album artwork">
+    <div class="np-art-wrap"><img id="np-art" alt="Album artwork"><div class="np-eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div><img class="np-watermark" src="icon.svg" alt=""></div>
     <div>
       <div class="kicker" id="np-kicker">Now playing · Preview</div>
       <h2 id="np-title">—</h2>
@@ -330,7 +360,7 @@ kbd{background:var(--panel2);border:1px solid var(--line);border-bottom-width:2p
   <div class="setup-card">
     <button class="setup-close" id="setup-close" aria-label="Close"></button>
     <h2>Full songs, inside Swara</h2>
-    <p class="lede">One free key, about 2 minutes, one time only. After this, tapping <b style="color:var(--text)">Full song</b> plays the complete video right here — no leaving the app.</p>
+    <p class="lede">Why this screen? The player can play a video only when it knows that video’s ID, and finding each song’s ID needs YouTube search — Google allows that only with a free key. One key, about 2 minutes, one time only. After this, tapping <b style="color:var(--text)">Full song</b> plays the complete video right here.</p>
     <div class="setup-step"><span class="num">1</span><p>Open <a href="https://console.cloud.google.com" target="_blank" rel="noopener">console.cloud.google.com</a> and sign in with your Google account. If it asks, create a project — any name, like <b>Swara</b>.</p></div>
     <div class="setup-step"><span class="num">2</span><p>Open <a href="https://console.cloud.google.com/apis/library/youtube.googleapis.com" target="_blank" rel="noopener">YouTube Data API v3</a> and tap <b>Enable</b>.</p></div>
     <div class="setup-step"><span class="num">3</span><p>Open <a href="https://console.cloud.google.com/apis/credentials" target="_blank" rel="noopener">Credentials</a> → <b>Create credentials</b> → <b>API key</b>. Copy the key it shows.</p></div>
@@ -339,7 +369,7 @@ kbd{background:var(--panel2);border:1px solid var(--line);border-bottom-width:2p
     <button class="btn-solid" id="setup-test">Test key</button></div>
     <div class="setup-status" id="setup-status"></div>
     <div class="setup-actions">
-      <button class="btn-line" id="setup-youtube">Not now — open on YouTube instead</button>
+      <button class="btn-line" id="setup-youtube">Play on YouTube instead</button>
     </div>
     <p style="color:var(--faint);font-size:12.5px;line-height:1.6;margin-top:16px">The key is free, stays only in this browser, and is never sent anywhere except Google. Free quota is about 90 song searches a day.</p>
   </div>
@@ -373,6 +403,7 @@ const ICONS={
  moon:'<path d="M20 13.5A8.5 8.5 0 1 1 10.5 4a7 7 0 0 0 9.5 9.5Z"/>',
  share:'<circle cx="6" cy="12" r="2.6"/><circle cx="17.5" cy="5.5" r="2.6"/><circle cx="17.5" cy="18.5" r="2.6"/><path d="m8.4 10.8 6.7-4M8.4 13.2l6.7 4"/>',
  mic:'<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0"/><path d="M12 17.5V21"/>',
+ compass:'<circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5Z"/>',
  radio:'<circle cx="12" cy="12" r="2"/><path d="M7.5 7.5a6.4 6.4 0 0 0 0 9M16.5 7.5a6.4 6.4 0 0 1 0 9M4.8 4.8a10.2 10.2 0 0 0 0 14.4M19.2 4.8a10.2 10.2 0 0 1 0 14.4"/>'
 };
 const icon=(n,fill)=>`<svg viewBox="0 0 24 24" fill="${fill?"currentColor":"none"}" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[n]||""}</svg>`;
@@ -381,13 +412,14 @@ function toast(msg){const t=$("#toast");t.textContent=msg;t.classList.add("show"
 
 /* ---------- Local store ---------- */
 const Store={
- key:"swara_v2",data:{liked:[],playlists:[],recents:[],ytKey:"",spClientId:"",volume:.85,radio:true,playCounts:{}},
+ key:"swara_v2",data:{liked:[],playlists:[],recents:[],recentSearches:[],ytKey:"",spClientId:"",volume:.85,radio:true,playCounts:{}},
  load(){try{const d=JSON.parse(localStorage.getItem(this.key));if(d)this.data=Object.assign(this.data,d)}catch(e){}},
  save(){try{localStorage.setItem(this.key,JSON.stringify(this.data))}catch(e){}},
  isLiked(id){return this.data.liked.some(t=>t.id===id)},
  toggleLike(track){const i=this.data.liked.findIndex(t=>t.id===track.id);
    if(i>=0){this.data.liked.splice(i,1);this.save();return false}
    this.data.liked.unshift(track);this.save();return true},
+ addRecentSearch(term){term=term.trim();if(term.length<2)return;this.data.recentSearches=[term,...(this.data.recentSearches||[]).filter(t=>t.toLowerCase()!==term.toLowerCase())].slice(0,8);this.save()},
  addRecent(track){this.data.recents=[track,...this.data.recents.filter(t=>t.id!==track.id)].slice(0,30);this.save()},
  countPlay(track){const c=this.data.playCounts[track.id]||{count:0,track};c.count++;c.track=track;
    this.data.playCounts[track.id]=c;this.save()},
@@ -407,18 +439,29 @@ function norm(r){return{id:"it-"+r.trackId,title:r.trackName,artist:r.artistName
   art:art(r.artworkUrl100,600),artSmall:art(r.artworkUrl100,200),preview:r.previewUrl||"",
   durationMs:r.trackTimeMillis||30000,genre:r.primaryGenreName||"",source:"itunes",artistId:r.artistId||null,collectionId:r.collectionId||null,
   link:r.trackViewUrl||""}}
-async function itunesSearch(term,limit=24){
-  const u=`https://itunes.apple.com/search?term=${encodeURIComponent(term)}&media=music&entity=song&limit=${limit}&country=IN`;
+async function itunesSearch(term,limit=24,offset=0){
+  const ck="swara_q_"+term.toLowerCase()+"|"+limit+"|"+offset;
+  try{const c=sessionStorage.getItem(ck);if(c)return JSON.parse(c)}catch(e){}
+  const u=`https://itunes.apple.com/search?term=${encodeURIComponent(term)}&media=music&entity=song&limit=${limit}&offset=${offset}&country=IN`;
   const res=await fetch(u);if(!res.ok)throw new Error("Search failed ("+res.status+")");
-  const d=await res.json();return (d.results||[]).filter(r=>r.previewUrl).map(norm);
+  const d=await res.json();const out=(d.results||[]).filter(r=>r.previewUrl).map(norm);
+  try{sessionStorage.setItem(ck,JSON.stringify(out))}catch(e){}
+  return out;
 }
 async function indiaChart(){
-  const res=await fetch("https://rss.marketingtools.apple.com/api/v2/in/music/most-played/25/songs.json");
+  const ck="swara_chart100";
+  try{const c=sessionStorage.getItem(ck);if(c)return JSON.parse(c)}catch(e){}
+  const res=await fetch("https://rss.marketingtools.apple.com/api/v2/in/music/most-played/100/songs.json");
   if(!res.ok)throw new Error("Chart failed");
   const d=await res.json();const ids=(d.feed?.results||[]).map(r=>r.id);
-  const look=await fetch(`https://itunes.apple.com/lookup?id=${ids.join(",")}&country=IN`);
-  const ld=await look.json();const byId={};(ld.results||[]).forEach(r=>byId[String(r.trackId)]=r);
-  return ids.map(id=>byId[id]).filter(r=>r&&r.previewUrl).map(norm);
+  const byId={};
+  for(let i=0;i<ids.length;i+=50){
+    const look=await fetch(`https://itunes.apple.com/lookup?id=${ids.slice(i,i+50).join(",")}&country=IN`);
+    const ld=await look.json();(ld.results||[]).forEach(r=>byId[String(r.trackId)]=r);
+  }
+  const out=ids.map(id=>byId[id]).filter(r=>r&&r.previewUrl).map(norm);
+  try{sessionStorage.setItem(ck,JSON.stringify(out))}catch(e){}
+  return out;
 }
 async function itunesLookup(id,entity,limit=30){
   const res=await fetch(`https://itunes.apple.com/lookup?id=${id}&entity=${entity}&limit=${limit}&country=IN`);
@@ -435,14 +478,33 @@ async function searchAlbums(term){
   return (d.results||[]).map(r=>({collectionId:r.collectionId,album:r.collectionName,artist:r.artistName,
     artistId:r.artistId,art:art(r.artworkUrl100,600),genre:r.primaryGenreName||"",year:(r.releaseDate||"").slice(0,4),count:r.trackCount||0}));
 }
-const SHELVES=[
- {title:"Hindi hits",term:"arijit singh hindi hits"},
- {title:"Bhojpuri dhamaka",term:"bhojpuri hit songs pawan singh"},
- {title:"Punjabi chartbusters",term:"punjabi hits karan aujla"},
- {title:"English trending",term:"ed sheeran english hits"},
- {title:"Bhajan & devotional",term:"krishna bhajan radha rani"},
- {title:"90s Bollywood gold",term:"kumar sanu 90s bollywood"}
+const CATEGORIES=[
+ {title:"Hindi hits",term:"arijit singh hindi hits",group:"Languages",hue:262},
+ {title:"Bhojpuri dhamaka",term:"bhojpuri hit songs pawan singh",group:"Languages",hue:18},
+ {title:"Punjabi chartbusters",term:"punjabi hits karan aujla",group:"Languages",hue:42},
+ {title:"Haryanvi hits",term:"haryanvi song sapna chaudhary",group:"Languages",hue:96},
+ {title:"Rajasthani folk",term:"rajasthani folk song",group:"Languages",hue:330},
+ {title:"English trending",term:"ed sheeran english hits",group:"Languages",hue:205},
+ {title:"Tamil hits",term:"tamil hit songs anirudh",group:"Languages",hue:160},
+ {title:"Telugu hits",term:"telugu hit songs",group:"Languages",hue:285},
+ {title:"Romantic",term:"romantic hindi songs arijit",group:"Moods",hue:345},
+ {title:"Sad & soulful",term:"sad hindi songs",group:"Moods",hue:222},
+ {title:"Party anthems",term:"party dance hindi songs",group:"Moods",hue:300},
+ {title:"Workout energy",term:"workout gym songs punjabi",group:"Moods",hue:8},
+ {title:"Chill & lo-fi",term:"lofi chill hindi songs",group:"Moods",hue:185},
+ {title:"Sufi & qawwali",term:"sufi songs nusrat fateh ali khan",group:"Moods",hue:32},
+ {title:"Bhajan & devotional",term:"krishna bhajan radha rani",group:"Moods",hue:48},
+ {title:"Latest 2025-26",term:"new hindi song 2025",group:"Eras",hue:130},
+ {title:"2000s Bollywood",term:"2000s bollywood hits sonu nigam",group:"Eras",hue:250},
+ {title:"90s Bollywood gold",term:"kumar sanu 90s bollywood",group:"Eras",hue:36},
+ {title:"Old classics",term:"kishore kumar mohammed rafi classics",group:"Eras",hue:24},
+ {title:"Arijit Singh special",term:"arijit singh best songs",group:"Artists",hue:275},
+ {title:"Shreya Ghoshal special",term:"shreya ghoshal best songs",group:"Artists",hue:315},
+ {title:"Diljit Dosanjh special",term:"diljit dosanjh hits",group:"Artists",hue:55}
 ];
+const SHELVES=CATEGORIES;
+const VIDEO_MAP={"6814002647":"Pd1yGW_g2T8","1658012467":"XULDXoFU1hQ","6838298913":"u9UiazxMVyo","6814002652":"Brtv3u22m2I","6824423330":"6t18hiY0l44","6829145293":"mBUnW6o_hsY","1753101077":"lA4rlK1Sqvs","6824473553":"QOEJeTsRDJM","1858961217":"GVizJ_jpUnw","6838298911":"NYT5LhkAbiQ","6832237877":"OZsEX6C9djo","6804643315":"3IkF43zia5E","6819312875":"b9VKojI3vfo","6816387183":"JTRDwh0BHG4","6817733637":"dboEf71DWTw","1829591983":"nkfXm1kpIZk","1831237608":"bP8ATWCvqzw","1275543935":"AETFvQonfV8","1829591922":"uMIutF1dw1w","6838299173":"9asQCHyZo_M","6840976922":"cWMxCE2HTag","1745062759":"vsWxs1tuwDk","6830559550":"uPEW0H0J-YQ","6782573111":"3j7bhOvW6jw","1752427648":"9QpmsrYO4cc","6838298915":"IOoPL_zmLqk","673521359":"RJD1fQ15I9Y","1885907881":"WK_PlcL8Tzo","1854466376":"LUgpPmj6nR8","1819981707":"jVVwYXV22zg","1653219849":"u2NAuswnTKs","1779786209":"XTp5jaRU3Ws","1468448742":"2IGDsD-dLF8","1881837853":"wii-9pmRVoc","6795543551":"LukZcF9_kSs","6797860184":"rXLcHtVbtJE","1842069636":"kPtn26x8TZM","1267390213":"cYOB941gyXI","1581006912":"3K66ntQkJko","6785497626":"ebZj_nrmH-c","6786654320":"xvT1jH8B9AM","1167416565":"xCGUuHBLRfg","6769094197":"CMr3k-PukLw","1839416338":"B-2BCSxnyHA","1879493592":"oafxkMv4xnc","1824400209":"W1y8blwMLxY","1858961581":"TFTnJzWRTJ8","6817733628":"X5RkXazch5M","1885907879":"TkLkStcQ0o4","1134725347":"Cb6wuzOurPc","6838299163":"aaDuW8iMWX0","6831184295":"H5rPIFJVTF4","6838218699":"OZsEX6C9djo","1070912818":"CyLDe7rw48w","6817733410":"Achx9QyD13E","1829591986":"RYXUA32Dx4k","6826504729":"gIChbv0oCcw","6769824836":"NAkQVL61BRI","1348996917":"iBhv2TUvTcU","1478998926":"caySD0OJJvk","6831048833":"jturxcajQgg","6804657226":"WuvLbnFG8yg","6838299185":"ndlNm6z8KbI","1829591995":"8SamMpfVB4U","1858961566":"czgm5uaO3gI","1648624479":"HrcjFEK58ik","1875907951":"7MMzwcRFv9Q","202117984":"E8gmARGvPlI","6794313992":"4r9r6Fhm9I0","1858961209":"1a5nyrMtRsk","6836419941":"XEfi6T8TmJU","6815217781":"Wjew3Rc1PYI","6838218698":"QOEJeTsRDJM","6838299283":"euWYpzji-Pk","1468448741":"WWXm39leYew","1123241858":"-3gQ6HIkRys","1537035416":"AlvUuGJccKs","1782109856":"Ej1AllKjm0c","1858961214":"3AYEIes83I8","1540255874":"jh66Pjtqr4k","6838299180":"fggf2ZZOTlA","1174924385":"x87BTxPJkCs","1169015785":"bzSTpdcs-EI","1537031094":"ZZrM0H_OXSQ","1721543292":"n2dVFdqMYGA","6810209440":"YbtJo8nMQRI","1796165815":"uz6oyGKGvNo","6838484084":"-j5BEmMk7Ro","1846537706":"DLlXI1-_o7Y","1824400210":"8SYPKQMW_2Q","1488408568":"fHI8X4OXluQ","6840033877":"MR4b_gBY5-U","1635014240":"g6fnFALEseI","6817733406":"KCMCPsUpD3w","1835614471":"_ijaEtNzZgw","1170699703":"0zGcUoRlhmw","1633627190":"Sb9SsxBPBEU","6812756870":"Glhmg77LfAo","6817733631":"n9WHxHpKmcY","1824400213":"xH4daEJvaZY","1440871420":"dMMUH_ZpbB0","1730725583":"2LZ6BbFSNIQ","1659644978":"dzKSxDEAMDY","1110859713":"owqEQcVAFaE","1529525315":"hhdSyBHuI88","1702461667":"F_jU1KI82kw","1110891637":"WH3AE91ux3M","1174924381":"NvnBvjL87B0","1181809040":"8rbEAhsHQFw","1071074558":"sK7riqg2mr4","1484735612":"uFmWtthJkLs","1529552886":"4tZhTmrlf8M","1688186502":"PR_mFnjFidk","1669177015":"IMg_UUJVpMo","1117420384":"zlt38OOqwDc","1073359663":"jazrixVDB3o","1698183046":"Pz_FkqA2x6s","1718278231":"HrnrqYxYrbk","1070912815":"AicKz1ISNjU","1174924387":"bzSTpdcs-EI","1499107789":"9-LH8ABADdo","1529543285":"pKwNDsBxXRA","1057567670":"Yz4qwt0HwzI","1189133564":"mrdRHsIkK_c","1694486810":"mHdneo9_yLM","1705952066":"VAdGW7QDJiU","1263940994":"cYOB941gyXI","887456975":"H2f7MZaw3Yo","1648663570":"g6fnFALEseI","1435917781":"w8LcxY43N5Y","1665461297":"XFnYz2OPKXs","1145759407":"fdimfhmu1aM","1145759441":"yaXwZOyPuDA","1145759446":"uoojUWkglaE","1145759443":"AZlAoRHRgLg","6764096552":"GPRjJ_ua8pc","1145759538":"o3_47nWJ3Vs","1694964781":"bYZnxwiI1ec","1145759459":"biOkqYDi4Uo","1145759460":"Jhjbvl4AumY","1145759458":"OkjsxjQLJcw","1145759539":"Vm_o1SIwt_E","1760581362":"Fczl4UIOJ04","1762171380":"0nrvPVnTWlc","1348996914":"ri192qL3vH8","1115953122":"47I2gt2J4yc","1772419315":"Cf67EL0FkOE","996456910":"pP12RCC6Nss","1077461355":"fdimfhmu1aM","1663133245":"0c7vj-y5QCs","1653764531":"91Q1fGu7N7k","1145759533":"gNm4uPwZmm8","1684289438":"L4Za203W-3E","1782464659":"Kx4c66-GjgE","1644732628":"NPRlRXB7SFw","1762344038":"JMKWrMEABHQ","1124336947":"FmVxz8FP6ns","1682158287":"gsuBefkfQj4","1682434880":"Gr8G_ldltDE","1662799821":"AG5jfGBWt44","1826879563":"p79eMHEaHDc","1808453601":"icoy62wfJMU","1857638119":"n-zc1_ebv9Y","1880328625":"gCYob2_PT5w","1835675970":"YeFkmNoCztM","1700115746":"w6ufc7Xu_Go","1740689538":"H9z7upd8jf4","1662776219":"WLsyQ2G4JlE","1829591992":"XULDXoFU1hQ","1860786241":"eFYPR3I_HTk","1773799678":"D6lXwNCnZK4","1754562159":"0VX7xIvqJRk","1812474451":"Z8IRRphKFZA","1657665086":"8tzR_MjmLYg","6840976625":"k85UB5b6pJU","1753101069":"wBw6Leb5F2U","1753101068":"aSEU6tdmIAM","6840976627":"EQYGA92P70Y","1745046634":"EYSjF3DPhFc","6764301000":"V1aGtu68hC4","1730005006":"l19LOWRouIA","1794860016":"KNxv88wUgnM","6840976936":"QH-87ZXQ2pw","1729969472":"V6QtMeFgxZo","1730005530":"qtEkXoNiqts","1730005004":"DvdFsbJFBfA","1829591989":"_eoYsV5RwyA","6814002649":"Pej_4P5pl2E","6814002657":"FJ63j_90BfY","1753101463":"jXBLTsBCobQ","1859536837":"leTO1NjgYrw","1859550751":"Guq9Vl8dK30","1859131965":"6qHWwwb44hg","1859132415":"Pqkx8ztxOC8","1859550748":"4DfVxVeqk2o","1653736407":"vCzg45NXBCc","1717223094":"3cIpeQBdX0Q","1829591991":"p9Y2J02JYTA","1654390142":"kzxCGYwjVCw","1888184008":"Qy9tW1OQGjc","1766914121":"vAVZ3hRGqgQ","1641674741":"xR3V5Ow2dTI","1586115904":"tnlnqTRV5ZQ","1772227916":"y4yU_icgE3U","1671795665":"pb-NGCQS_CU","1596475469":"RatDV50alQE","1793537762":"xDMjh6wDL3g","1637645960":"RVgGag4PZ0M","1820624157":"w4aXPB71vbA","1710378962":"E8OEoiaTlEA","1675886526":"bzSn6AKLkMI","1589299243":"0bw06H33FCM","1639343742":"GgmFC8y8q3k","1842580773":"67sWVZSuXnM","1787154601":"mvZjRa6OKMA","1737196354":"jZ5jdYNBm3s","1832695541":"bgGH0wcjUOA","1529555769":"HqUeSjsYLNU","1743959855":"PTjOWm3p5XM","1769770341":"Kduqg1rX9bI","300388792":"oq5Ocx_rEv8","1836339527":"fWVtPYZxRXE","1734802795":"aKi-b_aAinU","1727335767":"ehrQotX0F2I","1789155818":"Llav5_-5idA","1782653421":"syeOKB4JSoc","1616506380":"SoevkuIi_S4","1627254546":"GO_miw4WBMM","1836337054":"Y0hUfR0qmcI","1836332410":"BQM-EfYafV8","1836343028":"WglKFRu0FJs","1737196165":"T0H_LWLiOGk","1219633633":"ipQIaStDHD0","1080929121":"jAmxbT-S3b0","1219633637":"OpxBzozSLu0","1219633635":"s2ieoazB6vE","498624251":"VRspKu-EQWk","1080929126":"nV_fPP6ceZ4","1529525678":"X4egIrF7B5c","1080929124":"U8Q_BTO6o58","1529525681":"L2iT3J__-Go","1529525683":"NOo29hx2kT4","1529525685":"GzFwGqXdcd0","1648949247":"VRspKu-EQWk","1010625050":"VRspKu-EQWk","1080929122":"XrsH5QtfhPk","1140974679":"YkOZR9w1VvM","1529525688":"kh1GwjMZLy8","1529525684":"I21J3qFUQjc","1080929120":"R98IClmuqMw","1529525686":"55q8MklrvaY","1080929115":"5RGoEDqCOiA","1219633639":"vlcC5dMpStk","1529525687":"ka5xpZmO62w","1080929125":"xHipZM6ZgR8","1529525682":"t8WYtnTnqo0","1080929116":"dGs_k-RvVpI","1529525689":"HMHUmoKEQ3Y","1116598025":"DmtCK3AsImg","1862373513":"AMgFcTnjXw0","1217741685":"vlcC5dMpStk","1080929117":"QJj_PELh3a0","1112084093":"ZDW6mKrdFfk","1219633636":"pPFuC9_w8Sk","1487951535":"eYwbGaSurCQ","1811175544":"JgDNFQ2RaLQ","1193701436":"XjHr-6Zl5P8","1706219804":"RBumgq5yVrA","1571330212":"orJSJGHjBLI","448213995":"yJojXtTLFOU","1193701439":"8TpcBDJZsJA","1193701328":"7Qp5vcuMIlk","1464549657":"74yb9E3WY1I","1581087034":"z2_Lrg6rRks","1318665245":"817P8W8-mGE","1193701400":"iKzRIweSBLA","1820880896":"JgDNFQ2RaLQ","1471580172":"74yb9E3WY1I","1440934249":"dfnCAmr569k","448214023":"r9nkYIvl1c0","1464549675":"q07RanslaGM","1193701449":"ZZMZiBCRX4c","1471580173":"q07RanslaGM","1610834871":"nWr4r-3bHBc","1673804556":"myZistq5lRM","1803412611":"PeuA_714KQg","1747957555":"WpyfrixXBqU","1193701329":"Wv2rLZmbPMA","1581087532":"8tzFsN-tKLQ","6850304203":"mBUnW6o_hsY","1464549858":"s6qzA0gyrh8","1193701511":"bIB8EWqCPrQ","1581087534":"WmycbNLIJJ4","855630929":"nkqVm5aiC28","1305185456":"iKzRIweSBLA","1714131801":"ejYe2GwBEJ0","1625197544":"z2_Lrg6rRks","1170699702":"7mWQ38SpEf8","1641565456":"xdjoPvftDE0","1545341251":"_xG9CviE5Fs","1468910018":"xq866Q7GUlc","1697802460":"DsjRNPrvq6U","1609971105":"8FAUEv_E_xQ","1828147254":"OWPmld_hIH4","1699735327":"DsjRNPrvq6U","1249655164":"bWK3EuroEk4","1826025330":"2qCpY38ompo","1446253615":"88iypMO9H7g","1693819972":"szvt1vD0Uug","1712663156":"IqwIOlhfCak","998319461":"xU_Rw15-hTQ","1713200602":"WWr9086eWtY","1751426200":"HVVGQ_Zc7-w","1661423855":"Lr_fWlBnZ3A","1725350747":"bhU9E7kj1oo","1624359275":"YORTbIO49cs","1791364666":"Vt2CiopGsnM","1830672521":"OWPmld_hIH4","1502968258":"vxzfsBDx590","1761152593":"5vsOv_bcnhs","1433866860":"z2mDkSDiHuM","1865927420":"9OF_cF48mjA","1126377574":"Y1tKehkqoi0","1767365964":"5WsUIeNAtbM","490980678":"QmR2rFk-b8E","998319459":"OViH68fJUhM","1702946972":"2e8PmS2HPeg","1851697489":"KgpnfT5bgLY","1712663157":"ueQg4OdNpMM","1618277598":"m87B0ulgN64","1774144604":"H1frBzuWqqM","1695879354":"F05tvfWHU_8","1048167151":"_85oqHgjWLo","959111584":"QonKHyRd7kU","959111607":"cYlzSLSzeAM","1620165507":"MjfdFlPaDjo","1023299360":"kPInAAJDhXA","1025733109":"O3IbY4GURiQ","959111610":"Xh85_BCHNCY","1023299359":"3kFc3CyGSCA","959111585":"qETFDwJL-jg","1025733111":"ChnFwYjSw6E","954812512":"IrLLyt5bXHk","1023299364":"ZQRLYb_buZA","1025733124":"BbW5-PC1tWc","959111609":"UPgu-hwPFzI","959111591":"1StYO4n5EzE","1023299357":"rI6rghusDus","959111586":"h3a0C2r--Vc","1025733119":"8onkGbBoeFg","1025733396":"F3KJu1QaRvI","1025733115":"La44XIc4hiY","1023299365":"228boRMTlYE","1025733118":"1RfBnpi2u3c","1025733121":"8ryq6D6yVds","1025733498":"rKuw8aI02ZM","959111592":"pyB3BJF-3co","959111588":"4m6nwKsGHN8","954812519":"jllapbiO44g","1025733113":"s4PXgHlIus0","954812513":"oC1oUuoBIho","1646188297":"eWaPLupjBjc","1025733112":"9M_JB8NLPN4","1025733120":"PsDpCz6zbL8","1025733110":"yKyH2Z5sNfA","954812521":"Zii6A2W4ibE","1025733116":"qjfNj2SjiQE","954812516":"VCcxfK4Rwyk","1025733114":"jOuCOh3rNok","1025733567":"VjHCP_iTg2U","959111608":"EkTBnipp9MI","1025733123":"M6_eSJpBZnk","1025733400":"aiKnBf9vY8M","1779565670":"nCQ-ndnW7WY","1073359419":"Umqb9KENgmk","1116333469":"HEQ6tGzIKkU","1856547753":"GVizJ_jpUnw","1529544908":"ablmTCHobtw","1495947509":"9-LH8ABADdo","1123355620":"NPb9WIzIQsQ","1529550665":"tM2-J3_zi8U","1468448747":"6u3bLGOyRZw","1074829986":"fXRvluHnjxE","1772246064":"lBvbNxiVmZA","1717140552":"sJhDdmbrMWI","1758669726":"ilNt2bikxDI","996456909":"sVRwZEkXepg","1718278234":"9UmoVnBSm5k","1468448744":"gExKe-6Nt8U","264849919":"_mwqXnTEHSc","1123241921":"0RDI9CMilhk","1116333464":"acdKE2hja7w","1468448738":"HTQ2pSM49dc","1710156740":"9et5qzuzbQM","6845086098":"10inTw1J8Ws","1649039974":"ULcyLYD3o_M","1708026325":"PJWemSzExXs","299583026":"-8C_2BBVWk8","1726548488":"5Z9oa3gMX5s","673686210":"2X-n5Vl2Dx4","1444623573":"Xy2tGqgnoYY","1562346959":"cqP8I5aaud8","1123241929":"gkCKTuR-ECI","1643971697":"ROizaaDphtU","1361492499":"U3MT-5OnBe4","1591442362":"iW899hOeLw8","1579338277":"V7LwfY5U5WI","1437792066":"YmXJp4RtBCM","1824400208":"FudfVyYWNxQ","1687649562":"Lqdc1lpqzAA","1189134857":"zjSQnpHu5uo","1734233958":"Hz-cauEL2rg","1692685146":"wkNNMCU0fVw","673594503":"eMA6GHTQ4WA","1536812178":"1vrSNUtBLvU","1088788681":"iwlUeXLPvf0","1825950069":"WOdnRhWeHoY","1691438916":"hGvLhgssbUI","1687649869":"FxoBzZhEdjo","1534107390":"ikgHRuU46l4","1179122550":"M-Z5lIDchhk","1148547677":"Ex8CULL6gnQ","1760235573":"kwXd2QC54Zs","983607072":"zEOZFk_X6pE","1422611412":"jU2koQ_ou_A","1319892359":"zEOZFk_X6pE","1588418743":"vX2cDW8LUWk","1730125190":"JSjT8EzyIbc","1440870375":"dMMUH_ZpbB0","1347940112":"0FRlJkUSKv8","1635085707":"6RrEQJNZwPQ","1714131823":"x8f1U9MNfhk","1883428308":"YwtvQ23_-34","1696262100":"hmZRg9KpbBM","1700735404":"0pWsCiBvLOk","1523521149":"cl0a3i2wFcc","1826848930":"n_FCrCQ6-bA","1687649546":"0mCVpUDCkEk","1653927455":"zIvKigQ9cVY","1826785702":"6xoB4ZiKKn0","1700880858":"mZQH8CPQ-wo","1842076711":"zFdi834FiZ4","1580955743":"orYf6VDtj_k","1529564096":"WfDFWLZgQwE","1786210101":"XkdFApy3tTk","1580955750":"V7LwfY5U5WI","327458459":"ZlOZktsODpA","6850304206":"hC6AZJyuOks","1653719609":"aMddr_EP0cA","1783563970":"TF_cOANSeJ8","1784265688":"LGHKJVpZDT8","1777077703":"dPaZNGRcPK4","274119061":"re0gCNGsNhE","1653379457":"TaPGOuAmuQk","6806832707":"HHngcMGK-KE","1354915829":"-sc_Qj0gTyc","1592305301":"uPXBQ1L8Ebw","1653285038":"PFxomXeIq4w","1653719981":"uiBIkQlJ3pA","1273592303":"Jpy1ri7NdEA","1182306460":"QQEu7GTa6zk","1846106910":"D8l3fLJ1Klw","1770273608":"ROJ_mvbYzJE","1784725803":"Jn02NtR6fPU","1870828923":"ba9hHak88Xk","1783571948":"KJ_4Pfh-kSY","1354916057":"veoYM-w9vFw","1653540941":"b-MnBWNeon8","1784725552":"zbDLkWOprVE","1653719674":"oS-StTRudgk","1809304735":"TFMXf86SISI","6800008711":"3fJJqky1n4U","1371501982":"Waw-9gdE2lY","1846106906":"MRxOczKvVZ8","1855818027":"DoHme8Nc9Dg","1653540939":"ou_KeozfhgQ","1850450970":"ha8IT9xiKLo","1371502677":"-sc_Qj0gTyc","1783749743":"lsqsggtTZfs","1129830294":"g-d8wAIITdc","1783559843":"gx8J9LBG0Z8","6766049839":"XTawqLV7Ejk","1110748461":"d_xrr0Nmdkg","1784725171":"yH7zEzoJztU","1653719617":"xLJ7s_Num-0","1542857921":"DR5HXAz-p28","1643021668":"TrsCXBKp7CA","1639138345":"JnLhAGUIADU","1656243266":"jiwGvP8ZjmY","1733181680":"at9xXNwWWr8","1612117881":"hOVde-sd9UI","1826786269":"QHDImQR5qx8","1580956049":"1poXN3jF3Bw","1476658854":"_uUdJalMaF8","1278851606":"lUaPEouV36A","556951487":"Zu404PFJ0R4","1559240885":"pVwIiRGFEXc","1418559048":"g3SCgXV1OUw","1799943043":"xVU2UDaFOfE","1067745872":"BzC1YqG0sBU","1523448124":"VBb2kVQQ5mY","1542857681":"XDVKP3PS2vA","307337859":"qghOHazUpzA","1576887822":"EyS0ViW6C5c","1525344258":"yC2Yqx3ACTA","1734985694":"OXm4-3Er8po","1419848981":"Y1ixFdnkITg","1782121814":"LQHGyteYYEM","1749126777":"0LhTJgJyfM4","1540262990":"ZCyTV2Vp_8M","1806051539":"64On4pQLqpA","1540263002":"8c86_UpMuNY","1611758274":"lhW-zCglivg","1540262996":"MSyKX3spEvs","1540263399":"ZCyTV2Vp_8M","1479714499":"WDZs1tI4fM8","1856488056":"IjfQ98I8wCQ","1540263405":"wvZi0gal-fQ","673602145":"cELWTuPxGH0","1540263409":"UsiC7j5SXhw","1780661107":"i48Vh2jgAFs","1444602637":"9yfMplVU0m0","1826597856":"slM5s55Jz0k","1481956481":"XS-GLX7RliY","829910927":"zp7NtW_hKJI","1824400214":"-lVzdxgVNeg","1829701947":"yTE0e7_9l5U","1071079652":"DAYszemgPxc","486353435":"usSA3mPzOJY","299122166":"CeSCOLLi9A0","1133344521":"ztPa6vkM-yY","300388195":"IBvg3WeqP1U","1120934442":"0L0QinW_A70","1275639470":"t36ZzmpZSzs","1134568764":"zns53qYaQIo","1134568768":"g1CgoHutsPg","333294971":"HbHpNpIGI7Q","305752293":"H5oCEtxjH_o","300388928":"y4pwtfkpbiA","1128764725":"9sthJUHkzgI","300388198":"B5RS39rXM8M","673583190":"HPsxxBhv9kc","1536519640":"SqZbGOCuai4","1139227712":"SAiyopkF22M","305752290":"nmTp_esz_Q8","300388205":"keTa_Kz_btQ","1550794922":"KUjswKk5vuM","1121194908":"BhtHOzkQRpI","1021869614":"kRIi4gLpw4g","1120934453":"rIujePFpuCU","673539805":"WhwHOUiwytk","1116180563":"qN93_Dt5UP0","1138970392":"ikZp7S19-eo","1836921046":"5D0YZhc1RoQ","1718278233":"dTZIa4BnpGE","1562303433":"V056WNg3ECo","673576191":"rl-bbIFjcsU","1125937054":"oA3U9mv9yBw","1130322255":"_5b4BnwEzcw","300388931":"oq5Ocx_rEv8","1124402574":"PqiddY3o3aY","1134775428":"cS5O8wrRPns","1129810330":"MnJ3kGEdfnc","300388449":"j9jIjkNfSnE","1141609924":"tPNwGuu_rQ4","1141555018":"A9mdcw2nk48","1536509856":"Y6eCpN3jZ_0","1073377454":"42pnRh-ZIrQ","1536518241":"dDR4oiyjUBA","267285488":"gCcGXy_Mv8g","1450857379":"PUF2nXi4_fU","1127723103":"j-FJDptkt5o","1541319751":"RlSRxyxFwXI","274118154":"8RxkI28YxOk","1127722657":"dl-fwOxjuUY","1447936149":"_KhQT-LGb-4","1123608027":"P8WWoSWeCRI","1128728590":"u79aLbPyd_0","1550794910":"dReDtHKF0-g","1130320761":"-yvwawJ9u_M","1536516745":"SgdSzFii71M","1443529898":"zb_hBIMoS6A","1550794918":"1ziaNhD9xqE","1120781026":"2hpBJd-YcpI","1233064369":"gCcGXy_Mv8g","300388590":"ss3zvrv3kRQ","1123608024":"qGOTe3KmCdY","1281577396":"dKLpCMfxB5U","1125936883":"5c5u3JRm_lA","1141555027":"C9efe0rjDlE","1073377447":"Mcs2xEZ6K8o","1073377444":"UYLH8eM8yNE","1536516739":"XORxoZS8FtA","1352484512":"_hKJEqxn_OU","1073377453":"oEg_iXEWlt4","1128776441":"wnrPg9STzWE","1443137925":"zbkaeHTiB1k","1337334640":"HNPzPI6ATxs","1442223399":"eeylWjakS2o","1329114410":"jYf63RDhgEc","1443434939":"zbkaeHTiB1k","1355019589":"b36a7oE8FD0","1442239091":"e_ASuA3VoWE","1366584370":"oDfK3RfSlKk","1443137846":"nJs7CN7Xyz0","1337334623":"XuCp0r3vhPQ","1468448746":"B7SkAq_94J8","1671101415":"MT0A5bajA6Q","1727144597":"QKMTreKTpug","1443434921":"eeylWjakS2o","6783451191":"e_ASuA3VoWE","1340749968":"iSUK1QoK9-E","1328522955":"DsbhBdIXTRA","1337272041":"zdmT0kzZGpc","1442243960":"zbkaeHTiB1k","1442544764":"BOcwZB2W52c","1337261452":"RIIy7SsonwM","6788850890":"LfCmKuFsBmw","1380233819":"HNPzPI6ATxs","1443557897":"x-UAhTdnPpg","1338720284":"1Eit8JokENs","1442223620":"eeylWjakS2o","1722748135":"Mv8yFE4-DA8","1442349851":"zbkaeHTiB1k","1338700881":"h9rCLcNM8no","1443471906":"zbkaeHTiB1k","1442350247":"zbkaeHTiB1k","1344210097":"BMqprz9dojs","1443244234":"e_ASuA3VoWE","1443244394":"zbkaeHTiB1k","1328740190":"w5tY7dp_1rg","6850304204":"MR4b_gBY5-U","1345409430":"HyLCgkQtluw","1345409429":"d8oE75qWb9U","1345409433":"sXtyjtZcfXw","1345409436":"YIzjWBa0-eI","1345409431":"8rkwKZzXJ1E","1345409439":"d8IT-16kA8M","1345409432":"owqEQcVAFaE","1345409898":"7tElHNHLSKY","1345409434":"sK7riqg2mr4","1345409897":"tpYZZIEO-f0","1536602082":"TsNZZ1Se-iw","1345409435":"81qmmlsIE3k","1345409440":"1o_brS03A5A","1345409438":"jazrixVDB3o","1345409894":"fXRvluHnjxE","1345409437":"_qcKoppvCvo","1345409892":"NEixXJDemOc","1690466656":"RLzC55ai0eo","1345409896":"BV6jxQi-zDM","1345409895":"wsxUywlCbiA","1258601659":"aKgOX0EqP_8","1345409891":"5Vwtvux0bFw","1345409893":"WH3AE91ux3M","1468448745":"Q99LR1P8cqw","1576395278":"nfNc0XJdZWk","1536600360":"qpIdoaaPa6U","1537027776":"TLEPzT8jrUU","1140029502":"fVeJ6sJERR4","660158693":"jmpUP1MaQ9Q","1133350965":"GYgnPrmbxH4","599324865":"_Z6wxp-WPjw","554641154":"OuNGySNJjWg","673521367":"J7A3lbJINO8","1111703146":"AYcxiROIktI","1120934443":"84TjXsRHf6Q","1529557004":"YKcgwUg39yY","372906483":"IT49gtCgsNY","1133344523":"uC1iJcYOyeY","1436966413":"w8LcxY43N5Y","996456914":"Zvp-VBmoPmI","1116839789":"NRYlZqvTSSs","1111817439":"WKbwopSXLWU","1138158297":"zNMGiMg75zg","1117306458":"zjnDDyyxQVc","1842063594":"BmWkUAU1ktk","1337583672":"CU1tFtk_NFY","1692594617":"3zqhPbHnA8g","1536600365":"LlI1IkgP6BQ","1842065694":"h6lHUn20J5g","1111791037":"d8IT-16kA8M","1523521607":"dCmp56tSSmA","1581006645":"ubRL9SvcpXw","1464121601":"gqDit2qwgDY","1796419829":"iJVtxex6HIk","1728637227":"mYWQ9dyBFlQ","1442478668":"gfYXKP5V-Tc","1212020456":"1LVpuWpRs3I","1882965642":"9wTEmuv6SvU","1724181551":"muzifsUVBOw","1738425731":"Hz-cauEL2rg","684259225":"GVhmynWOPoM","1153101637":"DT9fEmSL_Lw","1581006641":"OvlmXqd9uBY","1523521153":"7rChKdJKszg","1581006656":"UpN1swlT1eU","1785025537":"a8HeAvHBmzk","1529521094":"rt8xGHYof2s","6851238843":"Hz-cauEL2rg","1714132057":"NazIhA_VQWI","1774175537":"Cus-6cnyt1s","1581006362":"q-U5nCDAgtY","6778782209":"hGv_af3skdc","1348729617":"UCoogBnurWk","1575121193":"dCmp56tSSmA","1406340645":"rnyrDk4G68g","1754386756":"Pp_WF-oJINg","1633626645":"s0JTpcDu1Tk","1418045860":"HMIb05Gocqo","1419844226":"RtYSclR5DzQ","1529552942":"OwrSOPNpPpM","6851239163":"OGXRw6YjH-A","6836980332":"WVq1siHnPxI"};/*__VIDEO_MAP__*/
+const TRENDING=["Arijit Singh","Bhojpuri","Karan Aujla","90s Bollywood","Krishna bhajan","Diljit Dosanjh","Lo-fi","Shreya Ghoshal","Haryanvi","Sad songs"];
 
 /* ---------- Player state ---------- */
 const audio=$("#audio");
@@ -477,7 +539,8 @@ function cardsHtml(tracks,{rank=false}={}){const listId=registerList(tracks);
    </button>`).join("")+"</div>"}
 function shelfHtml(title,tracks,opts={}){
   if(!tracks.length)return "";
-  return `<section class="shelf"><div class="shelf-head"><h3>${esc(title)}</h3><span>30-sec preview · full song button in player</span></div>${cardsHtml(tracks,opts)}</section>`;
+  const see=opts.cat!=null?`<button class="see-all" data-see-all="${opts.cat}">See all</button>`:"<span>30-sec preview \u00b7 full song button in player</span>";
+  return `<section class="shelf"><div class="shelf-head"><h3>${esc(title)}</h3>${see}</div>${cardsHtml(tracks,opts)}</section>`;
 }
 function skeleton(){return `<div class="loading"><div class="skel" style="height:300px"></div><div class="skel" style="height:180px"></div><div class="skel" style="height:180px"></div></div>`}
 function emptyHtml(title,body){return `<div class="empty"><b>${esc(title)}</b><p>${body}</p></div>`}
@@ -488,20 +551,18 @@ async function viewHome(){
   if(state.homeCache){renderHome(state.homeCache);return}
   v.innerHTML=skeleton();
   try{
-    const [chart,...shelves]=await Promise.allSettled([indiaChart(),...SHELVES.map(s=>itunesSearch(s.term,14))]);
-    const data={chart:chart.status==="fulfilled"?chart.value:[],
-      shelves:SHELVES.map((s,i)=>({title:s.title,tracks:shelves[i].status==="fulfilled"?shelves[i].value:[]})).filter(s=>s.tracks.length)};
-    if(!data.chart.length&&!data.shelves.length)throw new Error("empty");
+    const chart=await indiaChart().catch(()=>[]);
+    const data={chart};
     state.homeCache=data;renderHome(data);
   }catch(e){
-    v.innerHTML=emptyHtml("Could not load songs","Check your internet connection and tap Home again. Swara loads real charts live — nothing is stored in the app.");
+    v.innerHTML=emptyHtml("Could not load songs","Check your internet connection and tap Home again. Swara loads real charts live \u2014 nothing is stored in the app.");
   }
 }
 function renderHome(data){
   const top=data.chart[0];
   const hour=+new Intl.DateTimeFormat("en-IN",{hour:"numeric",hour12:false,timeZone:"Asia/Kolkata"}).format(new Date());
   const greet=hour<12?"Good morning":hour<17?"Good afternoon":"Good evening";
-  let html=`<h1 class="page">${greet}, Vansh</h1><p class="sub">Real songs, playing instantly. Tap anything.</p>`;
+  let html=`<h1 class="page">${greet}, Vansh</h1><p class="sub">${CATEGORIES.length} shelves, India Top ${data.chart.length||100}, maximum songs. Tap anything \u2014 it plays instantly.</p>`;
   if(top){
     const listId=registerList(data.chart);
     html+=`<section class="hero"><div class="hero-bg" style="background-image:url('${esc(top.art)}')"></div>
@@ -515,15 +576,79 @@ function renderHome(data){
   }
   const mp=Store.mostPlayed();if(mp.length>=3)html+=shelfHtml("Your most played",mp);
   if(Store.data.recents.length)html+=shelfHtml("Recently played",Store.data.recents.slice(0,14));
-  if(data.chart.length)html+=shelfHtml("India Top 25",data.chart,{rank:true});
-  data.shelves.forEach(s=>html+=shelfHtml(s.title,s.tracks));
+  if(data.chart.length)html+=shelfHtml("India Top "+data.chart.length,data.chart,{rank:true});
+  html+=CATEGORIES.map((c,i)=>`<section class="shelf shelf-slot" data-shelf="${i}">
+    <div class="shelf-head"><h3>${esc(c.title)}</h3><button class="see-all" data-see-all="${i}">See all</button></div>
+    <div class="slot-skel"><div class="skel"></div><div class="skel"></div><div class="skel"></div><div class="skel"></div><div class="skel"></div></div>
+  </section>`).join("");
   $("#view").innerHTML=html;
+  observeShelves();
+}
+async function loadShelf(slot){
+  if(!slot||slot.dataset.loading)return;slot.dataset.loading="1";
+  const i=+slot.dataset.shelf;const c=CATEGORIES[i];
+  try{
+    const tracks=await itunesSearch(c.term,20);
+    if(state.view!=="home"||!document.body.contains(slot))return;
+    if(tracks.length)slot.outerHTML=shelfHtml(c.title,tracks,{cat:i});
+    else slot.remove();
+  }catch(e){slot.remove()}
+}
+function observeShelves(){
+  if(state.shelfObserver)state.shelfObserver.disconnect();
+  const slots=$$("[data-shelf]");if(!slots.length)return;
+  slots.slice(0,3).forEach(loadShelf);
+  state.shelfObserver=new IntersectionObserver(entries=>{
+    entries.forEach(en=>{if(en.isIntersecting){state.shelfObserver.unobserve(en.target);loadShelf(en.target)}});
+  },{root:$("#main"),rootMargin:"800px 0px"});
+  slots.slice(3).forEach(sl=>state.shelfObserver.observe(sl));
+  const main=$("#main");
+  if(!state.shelfScrollBound){state.shelfScrollBound=true;
+    main.addEventListener("scroll",()=>{
+      if(state.view!=="home")return;
+      const pending=$$("[data-shelf]").filter(sl=>!sl.dataset.loading);
+      pending.slice(0,4).forEach(loadShelf);
+    },{passive:true});
+  }
+}
+async function viewBrowse(){
+  const groups=[...new Set(CATEGORIES.map(c=>c.group))];
+  $("#view").innerHTML=`<h1 class="page">Browse</h1><p class="sub">Every language, mood and era \u2014 100 songs in each.</p>`+
+    groups.map(g=>`<section class="shelf"><div class="shelf-head"><h3>${esc(g)}</h3></div>
+      <div class="browse-grid">${CATEGORIES.map((c,i)=>c.group===g?
+        `<button class="browse-tile" data-cat="${i}" style="background:linear-gradient(135deg,hsl(${c.hue} 72% 38%),hsl(${(c.hue+45)%360} 78% 20%))">
+          <b>${esc(c.title)}</b><small>100 songs \u00b7 tap to open</small></button>`:"").join("")}</div></section>`).join("");
+}
+async function viewCategory(i){
+  const c=CATEGORIES[i];if(!c)return go("browse");
+  const v=$("#view");v.innerHTML=skeleton();
+  try{
+    const tracks=await itunesSearch(c.term,100,0);
+    state.cat={i,tracks,limit:100,hasMore:tracks.length>=60};
+    renderCategory();
+  }catch(e){v.innerHTML=emptyHtml("Could not load "+c.title,"Check your internet connection and try again.")}
+}
+function renderCategory(){
+  const {i,tracks,hasMore}=state.cat;const c=CATEGORIES[i];
+  const listId=registerList(tracks);
+  $("#view").innerHTML=`
+   <div class="pl-hero"><div class="pl-fallback" style="background:linear-gradient(135deg,hsl(${c.hue} 72% 38%),hsl(${(c.hue+45)%360} 78% 20%))">${esc(c.title[0])}</div>
+    <div><div class="kicker">${esc(c.group)}</div><h2>${esc(c.title)}</h2>
+    <div class="count">${tracks.length} songs</div>
+    <div class="hero-actions">${tracks.length?`<button class="btn btn-play" data-card="${listId}:0">${icon("play")} Play all</button>
+    <button class="btn btn-ghost" id="cat-shuffle" style="background:var(--panel2);color:var(--text)">${icon("shuffle")} Shuffle</button>`:""}</div>
+    </div></div>`+
+   (tracks.length?rowsHtml(tracks):emptyHtml("No songs found","Try another category from Browse."))+
+   (hasMore?`<button class="load-more" data-cat-more>Load more songs</button>`:"");
+  const sh=$("#cat-shuffle");if(sh)sh.onclick=()=>{P.shuffle=true;playFrom(tracks,Math.floor(Math.random()*tracks.length));syncPlayerUI()};
 }
 async function viewSearch(term){
   const v=$("#view");const f=state.searchFilter;const seq=(state.searchSeq=(state.searchSeq||0)+1);
   const chips=[["all","All"],["songs","Songs"],["artists","Artists"],["albums","Albums"]]
     .map(([k,label])=>`<button class="filter-chip${f===k?" active":""}" data-filter="${k}">${label}</button>`).join("");
-  const head=`<h1 class="page">Results for \u201c${esc(term)}\u201d</h1><div class="filter-row">${chips}</div>`;
+  const recent=(Store.data.recentSearches||[]).filter(t=>t.toLowerCase()!==term.toLowerCase());
+  const chipRow=`<div class="chip-row">${recent.length?`<span class="lbl">RECENT</span>`+recent.map(t=>`<button class="search-chip" data-chip-search="${esc(t)}">${esc(t)}</button>`).join(""):""}<span class="lbl">TRENDING</span>${TRENDING.map(t=>`<button class="search-chip" data-chip-search="${esc(t)}">${esc(t)}</button>`).join("")}</div>`;
+  const head=`<h1 class="page">Results for \u201c${esc(term)}\u201d</h1><div class="filter-row">${chips}</div>${chipRow}`;
   v.innerHTML=head+skeleton();
   try{
     if(f==="artists"){
@@ -546,11 +671,39 @@ async function viewSearch(term){
         :emptyHtml("No albums found","Try the film or album name."));
       return;
     }
-    const tracks=await itunesSearch(term,30);
+    const tracks=await itunesSearch(term,50,0);
     if(state.view!=="search"||state.searchTerm!==term||state.searchSeq!==seq)return;
-    v.innerHTML=head+`<p class="sub">${tracks.length} songs \u00b7 tap to play instantly</p>`+
-      (tracks.length?rowsHtml(tracks):emptyHtml("No songs found","Try the singer's name, or check the spelling. Hindi, Bhojpuri, Punjabi and English all work."));
+    state.searchTracks=tracks;state.searchLimit=50;state.searchHasMore=tracks.length>=30;
+    v.innerHTML=head+`<p class="sub" id="search-count">${tracks.length} songs \u00b7 tap to play instantly</p><div id="search-results">`+
+      (tracks.length?rowsHtml(tracks):emptyHtml("No songs found","Try the singer's name, or check the spelling. Hindi, Bhojpuri, Punjabi and English all work."))+
+      `</div>`+(state.searchHasMore?`<button class="load-more" data-load-more>Load more songs</button>`:"");
   }catch(e){v.innerHTML=head+emptyHtml("Search failed","Check your internet connection and try again.")}
+}
+async function loadMoreSearch(btn){
+  btn.disabled=true;btn.textContent="Loading\u2026";
+  try{
+    const newLimit=Math.min(200,(state.searchLimit||50)+50);
+    const more=await itunesSearch(state.searchTerm,newLimit,0);
+    const seen=new Set(state.searchTracks.map(t=>t.id));
+    const fresh=more.filter(t=>!seen.has(t.id));
+    state.searchTracks=[...state.searchTracks,...fresh];
+    state.searchLimit=newLimit;state.searchHasMore=newLimit<200&&fresh.length>=10;
+    $("#search-results").innerHTML=rowsHtml(state.searchTracks);
+    const c=$("#search-count");if(c)c.textContent=state.searchTracks.length+" songs \u00b7 tap to play instantly";
+    if(state.searchHasMore){btn.disabled=false;btn.textContent="Load more songs"}else btn.remove();
+  }catch(e){btn.disabled=false;btn.textContent="Load more songs";toast("Could not load more \u2014 check internet")}
+}
+async function loadMoreCategory(btn){
+  btn.disabled=true;btn.textContent="Loading\u2026";
+  try{
+    const c=CATEGORIES[state.cat.i];
+    const more=await itunesSearch(c.term,200,0);
+    const seen=new Set(state.cat.tracks.map(t=>t.id));
+    const fresh=more.filter(t=>!seen.has(t.id));
+    state.cat.tracks=[...state.cat.tracks,...fresh];
+    state.cat.limit=200;state.cat.hasMore=false;
+    const y=$("#main").scrollTop;renderCategory();$("#main").scrollTop=y;
+  }catch(e){btn.disabled=false;btn.textContent="Load more songs";toast("Could not load more \u2014 check internet")}
 }
 async function viewArtist(artistId,name){
   const v=$("#view");v.innerHTML=skeleton();
@@ -580,7 +733,7 @@ async function viewArtist(artistId,name){
          <span class="art-wrap" style="display:block"><img src="${esc(a.art)}" alt="" loading="lazy"></span>
          <b>${esc(a.album)}</b><small>${esc(a.year||"")}</small></button>`).join("")+"</div></section>":"");
     const sh=$("#artist-shuffle");if(sh)sh.onclick=()=>{P.shuffle=true;playFrom(songs,Math.floor(Math.random()*songs.length));syncPlayerUI()};
-  }catch(e){v.innerHTML=emptyHtml("Artist page load nahi hua","Internet check karke phir try karo.")}
+  }catch(e){v.innerHTML=emptyHtml("Artist page could not load","Check your internet and try again.")}
 }
 async function viewAlbum(collectionId,albumName,artistName){
   const v=$("#view");v.innerHTML=skeleton();
@@ -602,8 +755,8 @@ async function viewAlbum(collectionId,albumName,artistName){
       <div class="count">${esc(artist)} \u00b7 ${tracks.length} songs</div>
       <div class="hero-actions">${tracks.length?`<button class="btn btn-play" data-card="${listId}:0">${icon("play")} Play album</button>`:""}</div>
       </div></div>`+
-     (tracks.length?rowsHtml(tracks):emptyHtml("Is album ke gaane nahi mile","Search se gaana dhoondh ke chalao."));
-  }catch(e){v.innerHTML=emptyHtml("Album load nahi hua","Internet check karke phir try karo.")}
+     (tracks.length?rowsHtml(tracks):emptyHtml("No songs in this album","Search for the song and play it from there."));
+  }catch(e){v.innerHTML=emptyHtml("Album could not load","Check your internet and try again.")}
 }
 function viewLibrary(){
   const liked=Store.data.liked,pls=Store.data.playlists,rec=Store.data.recents;
@@ -647,7 +800,7 @@ function viewSettings(){
    <h1 class="page">Settings</h1><p class="sub">Swara works fully without any setup. These two are optional upgrades.</p>
    <div class="set-card">
      <h3><span class="status-dot${yt?" on":""}"></span>Full songs via YouTube ${yt?"— connected":""}</h3>
-     <p>Previews play instantly with no setup. Add a free YouTube API key and the <b>Full song</b> button plays the complete track inside Swara instead of opening YouTube search. About 90 searches a day on the free quota — plenty for personal use.</p>
+     <p><b>Full song</b> always plays directly — no setup needed. Without a key it opens the song on YouTube. Optional upgrade: add a free YouTube API key and full songs play inside Swara instead. Why a key at all? The player needs each video’s ID, and finding it needs YouTube search, which Google allows only with a free key. About 90 searches a day on the free quota — plenty for personal use.</p>
      <ol>
        <li>Open <code>console.cloud.google.com</code> and create a project (any name).</li>
        <li>APIs &amp; Services → Library → enable <b>YouTube Data API v3</b>.</li>
@@ -669,13 +822,13 @@ function viewSettings(){
    </div>
    <div class="set-card">
      <div class="toggle-row"><div><h3>Radio autoplay</h3>
-     <p style="margin:0">Queue khatam ho toh usi artist/genre ke similar gaane apne aap chalte rahenge.</p></div>
+     <p style="margin:0">When the queue ends, similar songs by the same artist or genre keep playing.</p></div>
      <button class="switch${Store.data.radio?" on":""}" id="radio-switch" aria-label="Radio autoplay"></button></div>
    </div>
    <div class="set-card">
      <h3>Sleep timer &amp; shortcuts</h3>
-     <p>Player me moon button se sleep timer lagao (15/30/45/60 min). Keyboard: <kbd>Space</kbd> play/pause, <kbd>\u2192</kbd>/<kbd>\u2190</kbd> 10 sec aage-peeche, <kbd>N</kbd> next, <kbd>P</kbd> previous, <kbd>L</kbd> like, <kbd>\u2191</kbd>/<kbd>\u2193</kbd> volume.</p>
-     <p id="install-note">Phone par app ki tarah install karne ke liye browser menu se <b>Add to Home Screen</b> chuno.</p>
+     <p>Use the moon button in the player for the sleep timer (15/30/45/60 min). Keyboard: <kbd>Space</kbd> play/pause, <kbd>\u2192</kbd>/<kbd>\u2190</kbd> seek 10 seconds, <kbd>N</kbd> next, <kbd>P</kbd> previous, <kbd>L</kbd> like, <kbd>\u2191</kbd>/<kbd>\u2193</kbd> volume.</p>
+     <p id="install-note">To install on your phone like an app, choose <b>Add to Home Screen</b> from the browser menu.</p>
    </div>
    <div class="set-card">
      <h3>About Swara</h3>
@@ -740,7 +893,7 @@ async function radioContinue(){
     if(!fresh.length)throw new Error("none");
     P.queue=P.queue.concat(fresh.slice(0,12));P.index++;P.mode="preview";playCurrent();
     toast("Radio chal raha hai \u00b7 "+seed.artist+" jaisi vibe");
-  }catch(e){P.playing=false;syncPlayerUI();toast("Radio ke liye gaane nahi mile")}
+  }catch(e){P.playing=false;syncPlayerUI();toast("No songs found for radio")}
   radioBusy=false;
 }
 function prev(){
@@ -769,7 +922,7 @@ function syncPlayButtons(){
   const ic=P.playing?"pause":"play";
   $("#btn-play").innerHTML=icon(ic);
   const m=$("#p-play-m");m.innerHTML=icon(ic);
-  $("#np-play").innerHTML=icon(ic)+(P.playing?" Pause":P.mode==="youtube"?" Play full song":" Play preview");
+  $("#np-play").innerHTML=icon(ic)+(P.playing?" Pause":P.mode==="youtube"?" Play":" Play preview");
   markPlayingRows();
 }
 function syncPlayerUI(){
@@ -795,9 +948,9 @@ function syncPlayerUI(){
 function updateFullBtn(){
   const playingFull=P.mode==="youtube";
   $("#btn-full").innerHTML=icon(playingFull?"pause":"play")+"<span>"+(playingFull?"Full song playing":"Full song")+"</span>";
-  $("#np-full").innerHTML=icon(playingFull?"pause":"play")+(playingFull?" Full song playing":Store.data.ytKey?" Play full song":" Full song");
+  $("#np-full").innerHTML=icon(playingFull?"pause":"play")+(playingFull?" Full song playing":" Play full song");
   $("#np-full").className="btn "+(playingFull?"btn-ghost":"btn-play");
-  $("#chip-full").textContent=Store.data.ytKey?"Full songs: on":"Full songs setup";
+  $("#chip-full").textContent=Store.data.ytKey?"Full songs: in app":"Full songs";
 }
 function markPlayingRows(){
   $$("[data-row]").forEach(r=>r.classList.toggle("playing",!!P.current&&r.dataset.row===P.current.id));
@@ -889,7 +1042,7 @@ const LYR={cache:{},current:null,lines:[],timer:null,open:false,
     const lyr=await LYR.fetchLyrics(track);
     if(LYR.current!==track.id)return;
     if(!lyr||(!lyr.plain&&!lyr.synced)){
-      head.textContent="Lyrics";body.textContent=lyr?.instrumental?"Ye instrumental track hai.":"Is gaane ke lyrics nahi mile.";
+      head.textContent="Lyrics";body.textContent=lyr?.instrumental?"This is an instrumental track.":"No lyrics found for this song.";
       LYR.lines=[];return;
     }
     LYR.lines=lyr.synced?LYR.parseSynced(lyr.synced):[];
@@ -921,7 +1074,7 @@ const YT={player:null,ready:false,
     Object.entries({...params,key:Store.data.ytKey}).forEach(([k,v])=>url.searchParams.set(k,v));
     const res=await fetch(url);const data=await res.json().catch(()=>({}));
     if(!res.ok){const reason=data?.error?.errors?.[0]?.reason||"";
-      throw new Error(reason==="quotaExceeded"?"YouTube daily quota khatam — kal phir chalega":"YouTube search failed ("+res.status+")")}
+      throw new Error(reason==="quotaExceeded"?"YouTube daily quota finished \u2014 it resets tomorrow":"YouTube search failed ("+res.status+")")}
     return data;
   },
   loadApi(){return new Promise((resolve,reject)=>{
@@ -929,14 +1082,14 @@ const YT={player:null,ready:false,
     const prevCb=window.onYouTubeIframeAPIReady;
     window.onYouTubeIframeAPIReady=()=>{if(prevCb)prevCb();resolve()};
     const s=document.createElement("script");s.src="https://www.youtube.com/iframe_api";
-    s.onerror=()=>reject(new Error("YouTube player load nahi hua"));document.head.appendChild(s);
+    s.onerror=()=>reject(new Error("YouTube player could not load"));document.head.appendChild(s);
     setTimeout(()=>reject(new Error("YouTube player timeout")),12000);
   })},
   async playFull(track){
     const q=`${track.title} ${track.artist} official audio`;
     const data=await YT.api("search",{part:"snippet",type:"video",videoCategoryId:"10",maxResults:"8",q});
     const items=(data.items||[]).filter(i=>i.id?.videoId);
-    if(!items.length)throw new Error("YouTube par ye gaana nahi mila");
+    if(!items.length)throw new Error("This song was not found on YouTube");
     let durations={};
     try{const vd=await YT.api("videos",{part:"contentDetails",id:items.map(i=>i.id.videoId).join(",")});
       (vd.items||[]).forEach(v=>{const m=/PT(?:(\d+)H)?(?:(\d+)M)?(?:(\d+)S)?/.exec(v.contentDetails?.duration||"");
@@ -956,9 +1109,12 @@ const YT={player:null,ready:false,
         sc+=diff<12?4:diff<35?2:diff>150?-4:0}
       return sc};
     const item=items.sort((a,b)=>score(b)-score(a))[0];
+    await YT.playVideoId(item.id.videoId,track);
+  },
+  async playVideoId(videoId,track){
     await YT.loadApi();
     $("#yt-dock").classList.add("show");openNp();
-    audio.pause();P.mode="youtube";P.ytId=item.id.videoId;
+    audio.pause();P.mode="youtube";P.ytId=videoId;
     if(!YT.player){
       YT.player=new window.YT.Player("yt-player",{host:"https://www.youtube-nocookie.com",videoId:P.ytId,
         playerVars:{autoplay:1,rel:0,playsinline:1},
@@ -980,13 +1136,14 @@ let pendingFullTrack=null;
 async function fullSong(track){
   if(!track)return;
   if(!P.current||P.current.id!==track.id){P.queue=[track,...P.queue.filter(t=>t.id!==track.id)];P.index=0;P.current=track;extractAccent(track.art);Store.addRecent(track)}
-  if(Store.data.ytKey){
+  const mapped=VIDEO_MAP[String(track.id).replace(/^it-/,"")];
+  if(mapped){
+    try{await YT.playVideoId(mapped,track)}catch(e){toast(e.message);openYtWatch(mapped)}
+  }else if(Store.data.ytKey){
     toast("Finding the full song\u2026");
-    try{await YT.playFull(track)}catch(e){toast(e.message)}
+    try{await YT.playFull(track)}catch(e){toast(e.message);openYtSearch(track)}
   }else{
-    const q=encodeURIComponent(track.title+" "+track.artist+" official audio");
-    window.open("https://www.youtube.com/results?search_query="+q,"_blank","noopener");
-    toast("Opening full song on YouTube: "+track.title);
+    openYtSearch(track);
   }
   syncPlayerUI();
 }
@@ -999,7 +1156,7 @@ function openSetupModal(){
 function closeSetupModal(){$("#setup-modal").classList.remove("open")}
 async function testAndSaveKey(){
   const key=$("#setup-key").value.trim();const st=$("#setup-status");const btn=$("#setup-test");
-  if(!key){st.className="setup-status err";st.textContent="Pehle key paste karo — step 3 me copy ki thi.";return}
+  if(!key){st.className="setup-status err";st.textContent="Paste the key first \u2014 you copied it in step 3.";return}
   btn.disabled=true;btn.textContent="Checking\u2026";st.className="setup-status";st.textContent="";
   try{
     const url=new URL("https://www.googleapis.com/youtube/v3/search");
@@ -1007,21 +1164,22 @@ async function testAndSaveKey(){
     const res=await fetch(url);const data=await res.json().catch(()=>({}));
     if(!res.ok){
       const reason=data?.error?.errors?.[0]?.reason||"";
-      throw new Error(reason==="quotaExceeded"?"Key sahi hai par aaj ki free limit khatam hai — kal chalegi."
-        :res.status===400||res.status===403?"Key accept nahi hui. Check karo: YouTube Data API v3 Enable kiya tha? Aur key poori copy hui hai?"
-        :"Check fail hua ("+res.status+"). Internet dekh ke phir try karo.");
+      throw new Error(reason==="quotaExceeded"?"Key is valid but today\u2019s free limit is finished \u2014 it works again tomorrow."
+        :res.status===400||res.status===403?"Key not accepted. Check: did you Enable YouTube Data API v3, and copy the full key?"
+        :"Check failed ("+res.status+"). Check your internet and try again.");
     }
     Store.data.ytKey=key;Store.save();
     st.className="setup-status ok";st.textContent="Key works. Full songs will now play inside Swara.";
-    updateFullBtn();toast("Full songs are on");
+    updateFullBtn();toast("Full songs now play inside Swara");
     const track=pendingFullTrack;pendingFullTrack=null;
     setTimeout(()=>{closeSetupModal();if(track)fullSong(track)},900);
   }catch(e){
     st.className="setup-status err";st.textContent=e.message;
   }finally{btn.disabled=false;btn.textContent="Test key"}
 }
+function openYtWatch(videoId){window.open("https://www.youtube.com/watch?v="+encodeURIComponent(videoId),"_blank","noopener")}
 function openYtSearch(track){
-  window.open("https://www.youtube.com/results?search_query="+encodeURIComponent(`${track.title} ${track.artist}`),"_blank","noopener");
+  window.open("https://www.youtube.com/results?search_query="+encodeURIComponent(`${track.title} ${track.artist} official audio` ),"_blank","noopener");
 }
 
 /* ---------- Spotify PKCE (reused from v1; Premium-gated by Spotify) ---------- */
@@ -1046,7 +1204,7 @@ const SP={token:null,player:null,deviceId:null,
     const q=new URLSearchParams(location.search);const code=q.get("code");
     if(!code)return;
     history.replaceState({},"",location.pathname);
-    if(q.get("state")!==sessionStorage.getItem("swara_oauth_state")){toast("Spotify login state mismatch — phir try karo");return}
+    if(q.get("state")!==sessionStorage.getItem("swara_oauth_state")){toast("Spotify login state mismatch \u2014 try again");return}
     try{
       const res=await fetch("https://accounts.spotify.com/api/token",{method:"POST",
         headers:{"Content-Type":"application/x-www-form-urlencoded"},
@@ -1074,7 +1232,7 @@ async function shareSong(track){
   const url=track.link||("https://www.youtube.com/results?search_query="+encodeURIComponent(track.title+" "+track.artist));
   const text=`${track.title} \u2014 ${track.artist}`;
   if(navigator.share){try{await navigator.share({title:text,text,url});return}catch(e){if(e.name==="AbortError")return}}
-  try{await navigator.clipboard.writeText(text+"\n"+url);toast("Song link copy ho gaya")}
+  try{await navigator.clipboard.writeText(text+"\n"+url);toast("Song link copied")}
   catch(e){prompt("Song link:",url)}
 }
 const SLEEP={mins:0,timer:null,endsAt:0,
@@ -1085,8 +1243,8 @@ const SLEEP={mins:0,timer:null,endsAt:0,
     b.innerHTML=icon("moon")+"<span>"+(mins?mins+"m":"Sleep")+"</span>";
     if(mins){SLEEP.endsAt=Date.now()+mins*60000;
       SLEEP.timer=setTimeout(()=>{audio.pause();if(YT.player?.pauseVideo)YT.player.pauseVideo();
-        P.playing=false;syncPlayerUI();SLEEP.set(0);toast("Sleep timer: music band. Good night, Vansh.")},mins*60000);
-      toast("Sleep timer: "+mins+" minute me music band ho jayega");
+        P.playing=false;syncPlayerUI();SLEEP.set(0);toast("Sleep timer: music stopped. Good night, Vansh.")},mins*60000);
+      toast("Sleep timer: music stops in "+mins+" minutes");
     }else toast("Sleep timer off");
   }
 };
@@ -1094,11 +1252,11 @@ let installPrompt=null;
 window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();installPrompt=e;
   $("#chip-install").style.display="";});
 /* ---------- Navigation ---------- */
-const NAV=[["home","Home","home"],["search","Search","search"],["library","Your Library","library"],["liked","Liked Songs","heart"],["settings","Settings","gear"]];
+const NAV=[["home","Home","home"],["browse","Browse","compass"],["search","Search","search"],["library","Your Library","library"],["liked","Liked Songs","heart"],["settings","Settings","gear"]];
 function renderNav(){
   $("#side-nav").innerHTML=NAV.map(([v,label,ic])=>
     `<button class="nav-item${state.view===v?" active":""}" data-nav="${v}">${icon(ic)}${label}</button>`).join("");
-  $("#mobile-nav").innerHTML=NAV.slice(0,4).map(([v,label,ic])=>
+  $("#mobile-nav").innerHTML=NAV.slice(0,5).map(([v,label,ic])=>
     `<button class="${state.view===v?"active":""}" data-nav="${v}">${icon(ic)}${label.replace("Your ","")}</button>`).join("");
 }
 function renderSidebar(){
@@ -1110,7 +1268,10 @@ function renderSidebar(){
 }
 function go(view,arg){
   state.view=view;renderNav();$("#main").scrollTop=0;
+  if(state.shelfObserver&&view!=="home")state.shelfObserver.disconnect();
   if(view==="home")viewHome();
+  else if(view==="browse")viewBrowse();
+  else if(view==="category")viewCategory(arg);
   else if(view==="search")viewSearch(arg||state.searchTerm||"hindi hits");
   else if(view==="library")viewLibrary();
   else if(view==="liked"){
@@ -1122,7 +1283,7 @@ function go(view,arg){
   else if(view==="album")viewAlbum(arg?.id,arg?.name||"",arg?.artist||"");
   else if(view==="settings")viewSettings();
 }
-function openNp(){if(P.current){$("#np").classList.add("open");syncPlayerUI()}}
+function openNp(){if(P.current){$("#np").classList.add("open");syncPlayerUI();if(!LYR.open)LYR.show(P.current)}}
 function closeNp(){$("#np").classList.remove("open")}
 
 /* ---------- Track menu ---------- */
@@ -1130,6 +1291,7 @@ function openMenu(anchor,track){
   const menu=$("#menu");const pls=Store.data.playlists;
   menu.innerHTML=`<div class="menu-head">${esc(track.title.slice(0,34))}</div>
     <button data-act="full">${icon("external")}&nbsp; Full song</button>
+    ${VIDEO_MAP[String(track.id).replace(/^it-/,"")]?`<button data-act="ytwatch">${icon("external")}&nbsp; Open on YouTube</button>`:""}
     <button data-act="lyrics">${icon("mic")}&nbsp; Lyrics</button>
     <button data-act="artist">Go to artist</button>
     <button data-act="album">Go to album</button>
@@ -1147,16 +1309,17 @@ function openMenu(anchor,track){
     menu.classList.remove("open");
     const act=b.dataset.act;
     if(act==="full")fullSong(track);
+    else if(act==="ytwatch")openYtWatch(VIDEO_MAP[String(track.id).replace(/^it-/,"")]);
     else if(act==="lyrics"){if(!P.current||P.current.id!==track.id)playFrom([track],0);openNp();LYR.show(track)}
     else if(act==="artist")go("artist",{id:track.artistId,name:(track.artist||"").split(/&|,/)[0].trim()});
     else if(act==="album")go("album",{id:track.collectionId,name:track.album,artist:track.artist});
     else if(act==="share")shareSong(track);
     else if(act==="like"){const on=Store.toggleLike(track);toast(on?"Added to Liked Songs":"Removed from Liked");syncPlayerUI();refreshLikeButtons()}
     else if(act==="pl"){const r2=Store.addToPlaylist(b.dataset.pl,track);
-      toast(r2==="dup"?"Ye gaana pehle se playlist me hai":"Playlist me add ho gaya");renderSidebar()}
+      toast(r2==="dup"?"Already in this playlist":"Added to playlist");renderSidebar()}
     else if(act==="newpl"){const name=prompt("Playlist name:","My Mix");
-      if(name?.trim()){const pl=Store.createPlaylist(name.trim());Store.addToPlaylist(pl.id,track);renderSidebar();toast(`“${pl.name}” ban gayi, gaana add ho gaya`)}}
-    else if(act==="remove"){Store.removeFromPlaylist(state.playlistId,track.id);renderSidebar();viewPlaylist(state.playlistId);toast("Playlist se hataya gaya")}
+      if(name?.trim()){const pl=Store.createPlaylist(name.trim());Store.addToPlaylist(pl.id,track);renderSidebar();toast(`\u201c${pl.name}\u201d created, song added`)}}
+    else if(act==="remove"){Store.removeFromPlaylist(state.playlistId,track.id);renderSidebar();viewPlaylist(state.playlistId);toast("Removed from playlist")}
   });
 }
 function refreshLikeButtons(){
@@ -1170,6 +1333,16 @@ document.addEventListener("click",e=>{
 
 /* ---------- Global click handling ---------- */
 document.addEventListener("click",e=>{
+  const catTile=e.target.closest("[data-cat]");
+  if(catTile){go("category",+catTile.dataset.cat);return}
+  const seeAll=e.target.closest("[data-see-all]");
+  if(seeAll){go("category",+seeAll.dataset.seeAll);return}
+  const chipSearch=e.target.closest("[data-chip-search]");
+  if(chipSearch){const t=chipSearch.dataset.chipSearch;$("#search-input").value=t;state.searchTerm=t;Store.addRecentSearch(t);go("search",t);return}
+  const loadMore=e.target.closest("[data-load-more]");
+  if(loadMore){loadMoreSearch(loadMore);return}
+  const catMore=e.target.closest("[data-cat-more]");
+  if(catMore){loadMoreCategory(catMore);return}
   const filter=e.target.closest("[data-filter]");
   if(filter){state.searchFilter=filter.dataset.filter;viewSearch(state.searchTerm);return}
   const artistPage=e.target.closest("[data-artist-page]");
@@ -1204,12 +1377,12 @@ document.addEventListener("click",e=>{
 let searchTimer;
 $("#search-input").addEventListener("input",e=>{
   clearTimeout(searchTimer);const term=e.target.value.trim();
-  searchTimer=setTimeout(()=>{if(term.length>=2){state.searchTerm=term;go("search",term)}},420);
+  searchTimer=setTimeout(()=>{if(term.length>=2){state.searchTerm=term;Store.addRecentSearch(term);go("search",term)}},420);
 });
 $("#search-input").addEventListener("keydown",e=>{
-  if(e.key==="Enter"){const term=e.target.value.trim();if(term){state.searchTerm=term;go("search",term)}}
+  if(e.key==="Enter"){const term=e.target.value.trim();if(term){state.searchTerm=term;Store.addRecentSearch(term);go("search",term)}}
 });
-$("#chip-full").onclick=()=>Store.data.ytKey?go("settings"):openSetupModal();
+$("#chip-full").onclick=()=>go("settings");
 $("#side-new-pl").onclick=createPlaylistFlow;
 $("#btn-play").onclick=togglePlay;
 $("#p-play-m").onclick=togglePlay;
@@ -1235,7 +1408,7 @@ $("#setup-modal").addEventListener("click",e=>{if(e.target.id==="setup-modal")cl
 $("#setup-test").onclick=testAndSaveKey;
 $("#setup-key").addEventListener("keydown",e=>{if(e.key==="Enter")testAndSaveKey()});
 $("#setup-youtube").onclick=()=>{const t=pendingFullTrack||P.current;closeSetupModal();
-  if(t){openYtSearch(t);toast("YouTube par khula. Key lagate hi yehi gaana app ke andar chalega.")}};
+  if(t){openYtSearch(t);toast("Opened on YouTube. Add the key and this song plays inside Swara.")}};
 $("#sleep-btn").onclick=()=>SLEEP.cycle();
 $("#chip-install").onclick=async()=>{if(!installPrompt)return;installPrompt.prompt();
   const choice=await installPrompt.userChoice;if(choice.outcome==="accepted")$("#chip-install").style.display="none";
